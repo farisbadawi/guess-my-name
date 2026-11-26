@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess My Name. A fractured Rumpelstiltskin</title>
+<meta name="description" content="A fractured fairy tale you play. Rumpelstiltskin retold in three nights and three days, about the thing nobody would name.">
+<meta name="theme-color" content="#101733">
+<link rel="preload" href="assets/fonts/grenze.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="night">
+
+<a class="skip" href="#stage">Skip to the tale</a>
+
+<header class="bar">
+  <button class="wordmark" type="button" data-go="cover" aria-label="Guess My Name, back to the cover">Guess My Name</button>
+  <nav class="chapters" aria-label="Chapters"></nav>
+  <div class="bar-links">
+    <button type="button" class="link" data-open="how">How it works</button>
+    <button type="button" class="link" data-go="about">About this retelling</button>
+  </div>
+</header>
+
+<main id="stage" tabindex="-1"></main>
+
+<div class="sr-only" id="live" aria-live="polite"></div>
+
+<dialog id="how" class="sheet" aria-labelledby="how-title">
+  <h2 id="how-title">How it works</h2>
+  <p>This is the Grimms' <em>Rumpelstiltskin</em>, and you are the miller's daughter. Read, then choose. For three nights you pay the little man. For three days you try to say his name.</p>
+  <p>On the first two days you may only say the names you have been given. On the third day you may type.</p>
+  <div class="legend">
+    <div class="note tale"><b class="y">1857.</b> A note with a plain rule is about the old tale and how the Grimms kept changing it.</div>
+    <div class="note world"><b class="y">2026.</b> A note with a gold rule is about our world. Each one has a source on the About page.</div>
+  </div>
+  <p class="small">Where you see a bar like <span class="rn demo" aria-hidden="true">xxxxxx xxxxx</span>, a name has been left out. It stays out until you say it.</p>
+  <form method="dialog"><button class="btn" type="submit">Close</button></form>
+</dialog>
+
+<dialog id="score" class="sheet" aria-labelledby="score-title"></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:2rem;font-family:Georgia,serif;color:#EFE7CC">This tale is a small game and needs JavaScript to run.</p></noscript>
+
+<script src="content.js"></script>
+<script src="about.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
