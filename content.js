@@ -21,7 +21,7 @@
   scenes.push({
     id: 'cover', kind: 'cover', theme: 'night', rail: false, next: 'boast',
     h1: '<span>Guess</span><span>My</span><span>Name</span>',
-    lede: 'Rumpelstiltskin, fractured. Three nights to pay him, and three days to say what he is called.',
+    lede: 'A short game that retells the fairy tale Rumpelstiltskin as a story about climate change. You play the miller’s daughter, and you have to find out the little man’s name.',
     begin: 'Begin the tale',
     byline: 'After tale no. 55 of the Brothers Grimm. A fractured fairy tale about the climate crisis, made for GMST 121.',
     art: ART.emblem
@@ -32,6 +32,7 @@
     id: 'boast', theme: 'night', title: 'Once Upon a Time', next: 'night-1',
     steps: [{
       tale: [
+        '<p class="aside-line primer">The story is on the left. Press the button under it to go on. The notes on the right connect it to the real world: a plain line is about the old fairy tale, and a gold line is about today.</p>',
         'There was once a miller who was poor, but who had a beautiful daughter. One day he came to speak with the king, and to make himself seem important he said, “I have a daughter who can spin straw into gold.”',
         '“That is an art I like,” said the king. “Bring her to my castle tomorrow, and I will put her to the test.”'
       ],
@@ -145,7 +146,8 @@
   /* ------------------------------------------------------------------ three days */
   var LOCK = {
     lockLabel: '“Or is your name …”',
-    lockHint: 'a name of your own',
+    lockHint: 'locked until the third day',
+    lockNote: 'This box is locked for now. On the first two days you can only offer the names above.',
     lockSay: 'She knew no other names. Nobody had ever said one in her hearing.',
     asked: '“Is your name %s?”',
     reply: '“That is not my name.”',
@@ -217,7 +219,7 @@
     steps: [{
       tale: [
         'On the third day the messenger came back and said: “I have not been able to find a single new name. But as I came round a high mountain at the edge of the forest, where the fox and the hare say goodnight to each other, I saw a little house. In front of the house a fire was burning, and around the fire a ridiculous little man was hopping on one leg and singing:”',
-        '<blockquote class="song"><span>“Today I drill, tomorrow burn,</span><span>the next I’ll have the young queen’s child.</span><span>Ha! glad am I that none will learn</span><span>that Fossil Fuel is what I’m styled.”</span></blockquote>'
+        '<blockquote class="song"><span>“Today I drill, tomorrow burn,</span><span>the next I’ll have the young queen’s child.</span><span>Ha! glad am I that none will learn</span><span>that <mark class="hl">Fossil Fuel</mark> is what I’m styled.”</span></blockquote>'
       ],
       notes: [
         { k: 'tale', y: '1884', h: 'Margaret Hunt’s translation of the Grimms’ verse: <q>To-day I bake, to-morrow brew, the next I’ll have the young Queen’s child. Ha! glad am I that no one knew that Rumpelstiltskin I am styled.</q> I changed his two chores, one rhyme and the name.' },
@@ -242,10 +244,14 @@
       widget: {
         type: 'ask', to: 'named',
         label: '“Is your name …”', hint: 'Conrad? Harry?', button: 'Ask him', asked: '“Is your name %s?”',
+        help0: 'Type the name from the last line of the song, then press “Ask him”. Wrong guesses are fine, and he answers each one differently.',
+        tell: 'I don’t know. Ask the messenger to say it again',
+        told: 'The messenger says it again, slowly: Fossil Fuel. It is in the box now, so press “Ask him”.',
+        answer: 'Fossil Fuel',
         hints: [
-          'The messenger heard it at the fire. Read the last line of the song again.',
-          'Two words. He sang them himself.',
-          'Type: fossil fuel'
+          'Not that one. The name is in the last line of the song above, highlighted in gold.',
+          'It is two words, and he sang them himself: “that … … is what I’m styled.”',
+          'The name is Fossil Fuel. Type it, or use the link below.'
         ]
       },
       notes: [

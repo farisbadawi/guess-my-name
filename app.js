@@ -282,12 +282,20 @@
 
     /* the field that will not take your words yet */
     var ask = el('div', 'ask locked');
-    ask.innerHTML = '<label for="locked-' + cfg.id + '">' + cfg.lockLabel + '</label><div class="row"><input id="locked-' + cfg.id + '" type="text" disabled placeholder="' + cfg.lockHint + '"></div><p class="help" hidden></p>';
-    ask.addEventListener('click', function () {
-      var h = ask.querySelector('.help'); h.hidden = false; h.textContent = cfg.lockSay;
-      ask.querySelector('.row').classList.remove('shake'); void ask.offsetWidth; ask.querySelector('.row').classList.add('shake');
-      say(cfg.lockSay);
-    });
+    ask.innerHTML = '<label for="locked-' + cfg.id + '">' + cfg.lockLabel + '</label><div class="row"><input id="locked-' + cfg.id + '" type="text" readonly aria-disabled="true" aria-describedby="lock-note-' + cfg.id + '" placeholder="' + cfg.lockHint + '"></div><p class="help" id="lock-note-' + cfg.id + '">' + cfg.lockNote + '</p><p class="help lock-say" hidden></p>';
+    var lockIn = ask.querySelector('input'), lockSay = ask.querySelector('.lock-say'), lockRow = ask.querySelector('.row');
+    function refuse(e) {
+      if (e && e.type === 'keydown' && (e.key === 'Tab' || e.key === 'Shift')) return;   // let the keyboard move on
+      if (e && e.type === 'keydown') e.preventDefault();
+      lockSay.hidden = false; lockSay.textContent = cfg.lockSay;
+      lockRow.classList.remove('shake'); void ask.offsetWidth; lockRow.classList.add('shake');
+      say(cfg.lockSay + ' ' + cfg.lockNote);
+    }
+    // a read-only field, not a disabled one: disabled inputs swallow clicks in Safari and Firefox
+    lockIn.addEventListener('mousedown', function (e) { e.preventDefault(); refuse(); });
+    lockIn.addEventListener('touchstart', function () { refuse(); }, { passive: true });
+    lockIn.addEventListener('keydown', refuse);
+    lockIn.addEventListener('paste', function (e) { e.preventDefault(); refuse(); });
     api.tale.appendChild(ask);
     api.tale.appendChild(tally);
     tally.textContent = cfg.more.replace('%d', cfg.min);
@@ -299,9 +307,15 @@
     var form = el('form', 'ask');
     form.innerHTML = '<label for="ask-in">' + cfg.label + '</label><div class="row"><input id="ask-in" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + cfg.hint + '"><button class="btn" type="submit">' + cfg.button + '</button></div>';
     var reply = el('p', 'reply');
-    var help = el('p', 'help');
+    var help = el('p', 'help'); help.textContent = cfg.help0;
     var input = form.querySelector('input');
     var wrong = 0, busy = false;
+    // nobody should be stuck here: after one wrong name the messenger will repeat it
+    var tell = el('button', 'tell', cfg.tell); tell.type = 'button'; tell.hidden = true;
+    tell.addEventListener('click', function () {
+      input.value = cfg.answer; help.textContent = cfg.told; say(cfg.told);
+      form.querySelector('button[type=submit]').focus();
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = input.value.trim(); if (!v || busy) return;
@@ -317,10 +331,12 @@
       } else {
         wrong++; input.select();
         form.querySelector('.row').classList.remove('shake'); void form.offsetWidth; form.querySelector('.row').classList.add('shake');
-        help.textContent = wrong >= 6 ? cfg.hints[2] : wrong >= 4 ? cfg.hints[1] : wrong >= 2 ? cfg.hints[0] : '';
+        help.textContent = cfg.hints[Math.min(wrong - 1, cfg.hints.length - 1)];
+        tell.hidden = false;
       }
     });
     form.appendChild(help);
+    form.appendChild(tell);
     api.tale.appendChild(form); api.tale.appendChild(reply);
     return {};
   };

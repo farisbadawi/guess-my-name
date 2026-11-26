@@ -131,6 +131,10 @@ body[data-scene="cover"] .chapters,body[data-scene="about"] .chapters{visibility
 .said{font-style:italic;font-weight:500;color:var(--voice)}
 body[data-theme="day"] .said{background:linear-gradient(transparent 62%,rgba(244,196,49,.62) 62%);padding:0 .1em;margin:0 -.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .dead-line{animation:step-in .5s var(--ease) both}
+.primer{border-left:3px solid var(--gold);padding-left:.9rem;margin-bottom:1.4rem!important}
+mark.hl{color:inherit;background:linear-gradient(transparent 55%,rgba(244,196,49,.7) 55%);padding:0 .12em}
+.tell{display:inline-block;margin-top:.8rem;font-family:var(--world);font-size:.9rem;font-weight:600;color:var(--fg);text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1.5px}
+.tell:hover{text-decoration-color:var(--gold-deep)}
 .aside-line{font-family:var(--world);font-size:.92rem;line-height:1.5;color:var(--fg-soft);max-width:32rem}
 
 /* margin notes: two calendars */
@@ -239,7 +243,8 @@ body[data-theme="night"] .note.world{border-top-color:var(--gold)}
   padding:.7rem .85rem;font-family:var(--tale);font-size:1.3rem;font-weight:500;color:var(--fg);outline-offset:2px;
 }
 .ask input::placeholder{color:var(--fg-faint);font-style:italic;font-weight:400}
-.ask input:disabled{border-bottom-style:dashed;border-bottom-color:var(--fg-faint);cursor:not-allowed}
+.ask input:disabled,.ask.locked input{border-bottom-style:dashed;border-bottom-color:var(--fg-faint);cursor:not-allowed;caret-color:transparent;user-select:none}
+.ask .lock-say{color:var(--fg);font-family:var(--tale);font-style:italic;font-size:1rem}
 .ask .help{font-family:var(--world);font-size:.84rem;color:var(--fg-soft);margin-top:.6rem}
 .ask.locked label{color:var(--fg-faint)}
 .shake{animation:shake .38s var(--ease)}
