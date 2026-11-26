@@ -199,7 +199,7 @@
         list: [
           { name: 'Anthropogenic Emissions', note: { k: 'world', y: '2015', h: 'The Paris Agreement, adopted by nearly every country on Earth, never uses the words ' + N + ', coal or oil. “Gas” appears only inside “greenhouse gas”. The text talks about emissions without saying what they come from.' } },
           { name: 'Net Zero by Mid-Century', note: { k: 'world', h: 'This is a deadline for when the room should stop filling. It leaves out who is filling it.' } },
-          { name: 'Natural Gas', reply: '“That is what one of my brothers likes to be called. It is not my name.”', note: { k: 'world', h: 'It is mostly methane. Researchers at the Center for Climate Integrity have traced decades of industry advertising that sold it as clean and as a “bridge fuel”.' } },
+          { name: 'Natural Gas', reply: '“That is what one of my brothers likes to be called. It is not my name.”', note: { k: 'world', h: 'It is mostly methane. “Natural” makes it sound cleaner than it is, and the industry has long sold it as a “bridge fuel”.' } },
           { name: 'Unabated Coal Power', reply: '“That is my eldest brother, and only when he is unabated. It is not my name.”', note: { k: 'world', y: '2021', h: 'Glasgow, the 26th summit: the first summit decision ever to call for burning less coal. What it asks for is a <q>phasedown of unabated coal power</q>.' } }
         ],
         old: [
@@ -232,8 +232,7 @@
         '<div class="memo"><div class="memo-head"><span>Exxon Research and Engineering Company</span><span>1978</span></div><blockquote>“… there is general scientific agreement that the most likely manner in which mankind is influencing the global climate is through carbon dioxide release from the burning of fossil fuels.”</blockquote><p>James F. Black, a senior scientist at Exxon, in the written version of a talk he gave inside the company in May 1978. It updated the briefing he had given Exxon’s management committee the summer before. Reporters published it in 2015.</p></div>'
       ],
       notes: [
-        { k: 'world', y: '2015', h: 'The fire was already burning in 1977, and the messenger did not reach the queen until 2015. That leaves thirty-eight years of guessing in between.' },
-        { k: 'world', y: '2023', h: 'Researchers checked Exxon’s own global warming projections from 1977 to 2003 against what then happened. Between 63% and 83% of them were accurate.' }
+        { k: 'world', y: '2015', h: 'The fire was already burning in 1977, and the messenger did not reach the queen until 2015. That leaves thirty-eight years of guessing in between.' }
       ],
       act: { t: 'go', label: 'Send for the little man' }
     }, {
@@ -269,7 +268,7 @@
         'But the devil had nothing to do with it. A messenger had told her, and the messenger had only repeated the little man’s own song.'
       ],
       notes: [
-        { k: 'world', y: '2009', h: 'Weeks before a summit, more than a thousand of climate scientists’ private emails were stolen and published as proof of a hoax. Several official investigations cleared the scientists of fraud. Blaming the devil for the message is what the little man does here too.' }
+        { k: 'world', y: '2009', h: 'Weeks before a summit, climate scientists’ private emails were stolen and published as proof of a hoax. Official investigations cleared the scientists of fraud. Blaming the devil for the message is what the little man does here too.' }
       ],
       act: { t: 'go', label: 'See how it ends' }
     }, {
@@ -298,9 +297,9 @@
         { name: 'Transition Fuel', was: 'gas, most years' }
       ] },
       notes: [
-        { k: 'world', y: '2023', h: 'Dubai, the 28th summit, chaired by the head of a national oil company, with at least 2,456 of the industry’s lobbyists in the building. For the first time a summit decision calls on the world to move away from ' + N + '.' },
+        { k: 'world', y: '2023', h: 'Dubai, the 28th summit, chaired by the head of a national oil company. For the first time a summit decision calls on the world to move away from ' + N + '.' },
         { k: 'world', y: '2026', h: 'No summit has said it since. In 2025 more than 80 countries asked for a plan and the final text left the words out. In November 2026 the 31st summit ended with no agreement at all after the draft dropped every mention of ' + N + '.' },
-        { k: 'world', y: '2017', h: 'Sometimes a new name is real. DONG, short for Danish Oil and Natural Gas, renamed itself Ørsted, sold its oil and gas fields, shut its last coal plant in 2024, and now makes nearly all its power from renewables.' }
+        { k: 'world', y: '2017', h: 'Sometimes a new name is real. DONG, short for Danish Oil and Natural Gas, renamed itself Ørsted, sold its oil and gas fields, and now makes most of its power from wind.' }
       ],
       act: { t: 'go', label: 'And the queen?' }
     }, {
