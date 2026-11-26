@@ -20,64 +20,64 @@
   T.about.html =
   '<header class="scene-head">' +
     '<h1 class="scene-title">About this retelling</h1>' +
-    '<p class="about-lede">Guess My Name is the Brothers Grimm’s “Rumpelstiltskin”, fractured into a story about the climate crisis and the three decades it took the world to say what causes it. This page sets out what was changed, why it is a game, and where every fact comes from.</p>' +
+    '<p class="about-lede">Guess My Name is my fractured version of the Brothers Grimm’s “Rumpelstiltskin”. I turned it into a story about the climate crisis and about how long it took the world to say out loud what causes it. This page explains what I changed and why I made it a game, and it lists the source for every fact.</p>' +
     '<div class="actions" data-slot="back"></div>' +
   '</header>' +
 
   '<section><h2>The tale it comes from</h2><div class="body">' +
     '<p>“Rumpelstiltskin” is tale no. 55 in the Grimms’ <em>Children’s and Household Tales</em>. A poor miller boasts to the king that his daughter can spin straw into gold. The king locks her in a room of straw: spin it by morning or die. A little man does the work for her on three nights. She pays him with her necklace, then her ring, then the promise of her first child. When the child is born he comes to collect, but gives her three days to guess his name. A messenger overhears him singing it beside a fire in the forest. She says the name, and he destroys himself in a rage.</p>' +
-    '<p>The Grimms kept rewriting it. In their manuscript of 1810 he is called Rumpenstünzchen and flies out of the window on a cooking ladle. In the first edition of 1812 he simply runs away. From 1819 he tears himself in two, and it is the queen’s own messenger who finds the name. The spinning wheel is a later addition as well. One of their sources was Dortchen Wild, a pharmacist’s daughter who later married Wilhelm, which fits what Lesson 4.2 says about who really told the Grimms their tales: educated young women, not peasants.</p>' +
+    '<p>The Grimms kept rewriting it. In their manuscript of 1810 he is called Rumpenstünzchen and flies out of the window on a cooking ladle. In the first edition of 1812 he just runs away. From 1819 he tears himself in two, and the queen’s own messenger is the one who finds the name. The spinning wheel was added later too. One of their sources was Dortchen Wild, a pharmacist’s daughter who later married Wilhelm. That matches Lesson 4.2, where we learned that the Grimms’ sources were educated young women from the middle class and aristocracy, and not the peasants they claimed.</p>' +
     '<figure class="page-fig"><img src="assets/img/khm-1812-p253.jpg" width="810" height="1290" loading="lazy" alt="A photograph of a page from an old book printed in German blackletter type. It is headed 55, Rumpelstilzchen, and has a few handwritten words in the right margin.">' +
-    '<figcaption>Page 253 of the first edition, 1812, where “Rumpelstilzchen” begins. This is the Grimms’ own working copy, kept in Kassel. The handwriting in the margin is theirs. The dated margin notes in this game borrow the habit, and the titles borrow the blackletter.</figcaption></figure>' +
-    '<p>Folklorists file the tale as type ATU 500, “The Name of the Supernatural Helper” (Lesson 2.2). It is a tale type, not one German story. The same plot is told about helpers with other names:</p>' +
+    '<figcaption>Page 253 of the first edition, 1812, where “Rumpelstilzchen” begins. This is the Grimms’ own working copy, kept in Kassel. The handwriting in the margin is theirs, which is where the idea for the dated margin notes came from. The blackletter titles come from this page too.</figcaption></figure>' +
+    '<p>Folklorists file the tale as type ATU 500, “The Name of the Supernatural Helper” (Lesson 2.2). Because it is a tale type, the same plot turns up in other countries with a differently named helper:</p>' +
     '<ul class="variants">' + variants + '</ul>' +
-    '<p>On the third day, try typing one of them. Lesson 2.2 also notes that the index tends to label a type by its Grimm version, which says something about whose stories the cataloguers knew best. Even the filing system has a habit of deciding which name counts.</p>' +
+    '<p>If you type one of these on the third day, the little man recognises it. Lesson 2.2 also pointed out that the index often labels a type by its Grimm version, which shows whose stories the cataloguers knew best. I liked that detail for this project, since it is another case of someone deciding which name becomes the official one.</p>' +
   '</div></section>' +
 
   '<section><h2>What was fractured</h2><div class="body">' +
-    '<p>Lesson 7.3 describes a fractured fairy tale as one that is changed so that its core meaning changes, usually as a political gesture, and it lists six things a writer can change. This retelling changes all six.</p>' +
+    '<p>Lesson 7.3 describes a fractured fairy tale as one that is changed so that its core meaning changes, usually as a political gesture, and it lists six things a writer can change. I tried to change all six.</p>' +
     '<table><thead><tr><th>Changed</th><th>In the Grimms, 1857</th><th>In Guess My Name</th></tr></thead><tbody>' +
-    '<tr><td>Characters</td><td>A nameless imp with magic powers. Flat figures: an innocent girl, a wicked helper.</td><td>The little man is fossil fuel itself, the thing that really did turn dead plants into wealth. He keeps his word. The miller, the king and the queen are the ones who cannot stop.</td></tr>' +
+    '<tr><td>Characters</td><td>A nameless imp with magic powers. Flat figures: an innocent girl, a wicked helper.</td><td>The little man is fossil fuel, which really did turn dead plants into wealth. He keeps his word, and the miller, the king and the queen are the ones who cannot stop.</td></tr>' +
     '<tr><td>Setting</td><td>“Once upon a time”, nowhere in particular.</td><td>The same castle, but the margin keeps a second calendar that runs from 1900 to 2026, and the three rooms are a chart of real emissions.</td></tr>' +
-    '<tr><td>Conflict</td><td>Can she discover a secret?</td><td>Why can she not say something that is already known? The name is not hidden. It is left off the list.</td></tr>' +
+    '<tr><td>Conflict</td><td>Can she discover a secret?</td><td>Why can she not say something that is already known? Nobody is hiding the name. It is just missing from the list she is given.</td></tr>' +
     '<tr><td>Plot</td><td>She guesses freely for three days.</td><td>For two days she may only choose from names she is handed, by advertisers and by summit texts. The real one comes out of his own records.</td></tr>' +
-    '<tr><td>Ending</td><td>He is destroyed. The queen lives on, rich.</td><td>He changes his name and stays. The gold stays too. The child goes to court.</td></tr>' +
-    '<tr><td>Point of view</td><td>A narrator watches the queen.</td><td>You are the queen. Then the tale turns to the two people it never asked: the child and the messenger.</td></tr>' +
+    '<tr><td>Ending</td><td>He is destroyed. The queen lives on, rich.</td><td>He changes his name and stays, the gold stays as well, and the child takes him to court.</td></tr>' +
+    '<tr><td>Point of view</td><td>A narrator watches the queen.</td><td>You play the queen. At the end the tale turns to the child and the messenger, the two people nobody in it asks.</td></tr>' +
     '</tbody></table>' +
     '<h3>The moral, then and now</h3>' +
-    '<p>The old tale teaches that a name is power: say what a thing is called and it loses its hold on you. More quietly, it teaches that a bad bargain can be escaped by luck, and that a king’s greed costs him nothing. Lesson 3.1 calls that kind of detail accidentally political.</p>' +
-    '<p>The new moral keeps the first half and breaks the second. Naming still matters, which is why it was resisted for so long. But naming is where the story starts, not where it ends. He takes a new name, the kingdom still runs on his gold, and the debt was signed on behalf of someone else.</p>' +
+    '<p>The old tale teaches that knowing a name gives you power over the thing it belongs to. It also suggests, less openly, that you can get out of a bad bargain by luck and that a king’s greed costs him nothing. Lesson 3.1 would call that second part accidentally political.</p>' +
+    '<p>My version keeps the first lesson and drops the second. Naming still matters, and I think that is why it was resisted for so long. It just does not finish anything. After the name is said he takes a new one, the kingdom still runs on his gold, and the debt still belongs to someone who never signed it.</p>' +
   '</div></section>' +
 
   '<section><h2>What it says about the climate crisis</h2><div class="body">' +
-    '<h3>Political</h3><p>United Nations climate summits decide by consensus, so a single word can be blocked by the countries that sell the thing it names. The Paris Agreement of 2015 never uses the words fossil fuel, coal or oil. A summit first called for moving away from fossil fuels in 2023, at the 28th meeting. None has repeated it. The 31st ended the week before this project was due, with no agreement, after the draft dropped the words again.</p>' +
-    '<h3>Cultural</h3><p>The names offered on the first day were not chosen by the public. The personal “carbon footprint” was made famous by an oil company’s advertising, and doubt was a written strategy. This is what Lesson 3.1 means by discourse: power and knowledge together deciding how a problem can be talked about, and so who gets the blame.</p>' +
-    '<h3>Economic</h3><p>The king is not wicked, only never satisfied, and each room is larger than the last. Each payment is put off until it lands on someone not yet born. And the gold is real. Coal, oil and gas still supply 86% of the world’s energy, so the queen cannot simply hand it back.</p>' +
-    '<h3>Social</h3><p>The first child is the centre of the tale. Someone born in 2020 will face several times the climate extremes her grandparents did, having agreed to nothing. The ending follows what young people have actually done about that, which is go to court.</p>' +
-    '<h3>Where it refuses to be simple</h3><p>The little man is not a cartoon villain. He does the work, names his price and keeps his promise, and the people who took his gold stand in the dock beside him. One company in the notes, Ørsted, shows that a new name can be a real change. And the game does not pretend that saying the name fixes anything.</p>' +
-    '<p>One correction against my own argument: the 1992 climate convention does contain the words “fossil fuels”, but only to list countries whose economies depend on producing and selling them. The name was written down once, to protect the trade.</p>' +
+    '<h3>Political</h3><p>United Nations climate summits decide by consensus, so the countries that sell a thing can block the word for it. The Paris Agreement of 2015 never uses the words fossil fuel, coal or oil. A summit did not call for moving away from fossil fuels until 2023, at the 28th meeting, and none has repeated it since. The 31st ended the week before this project was due. It finished with no agreement after the draft dropped the words again.</p>' +
+    '<h3>Cultural</h3><p>The public did not come up with the names offered on the first day. An oil company’s advertising made the personal “carbon footprint” famous, and an industry group wrote down doubt as a strategy. I read this as an example of what Lesson 3.1 calls discourse, where power and knowledge together decide how a problem can be talked about and therefore who gets blamed.</p>' +
+    '<h3>Economic</h3><p>I did not write the king as wicked. He is never satisfied, so each room is larger than the last, and each payment gets pushed back until it lands on someone not yet born. The gold is also real. Coal, oil and gas still supply 86% of the world’s energy, so the queen cannot simply hand it back.</p>' +
+    '<h3>Social</h3><p>The first child is the centre of the tale for me. Someone born in 2020 will face several times the climate extremes her grandparents did without having agreed to any of it. For the ending I followed what young people have really done about that, which is go to court.</p>' +
+    '<h3>Where it refuses to be simple</h3><p>I tried not to make the little man a cartoon villain. He does the work and keeps his promise, and the people who took his gold end up in court next to him. One company in the notes, Ørsted, shows that a new name can come with a real change. I also did not want the game to pretend that saying the name fixes anything.</p>' +
+    '<p>There is one fact that complicates my argument. The 1992 climate convention does contain the words “fossil fuels”, but only in a list of countries whose economies depend on producing and selling them. So the name was written down early on, in a clause that protects the trade.</p>' +
   '</div></section>' +
 
   '<section><h2>Why a guessing game</h2><div class="body">' +
-    '<p>The assignment asks for a medium from my own daily media habits. Mine include a daily word puzzle: one small guessing game, and a result to pass on. “Rumpelstiltskin” already is that game. The form carries the argument in four places.</p>' +
-    '<h3>The answer box that will not take your answer</h3><p>On the first two days there is a text box you cannot type in. You may know the answer, and the game will not accept it. That feeling is what the tale is about.</p>' +
-    '<h3>The bars</h3><p>In every note before the third day the name is blacked out. When you say it, the bars lift, all the way back to the first night.</p>' +
-    '<h3>The rooms</h3><p>The three rooms of straw are a chart. Each is drawn so that its area matches the carbon dioxide released by fossil fuels in 1900, 1960 and 2025.</p>' +
-    '<h3>The score, and passing it on</h3><p>Daily games end with a result to share. Here your score sits beside the world’s, and sharing it makes you the messenger. Lesson 3.2 uses Walter Benjamin to suggest that social media is a new “community of listeners”, oral storytelling come round again. Lesson 2.2 says that fracturing “reintroduces ancestral flexibility” into a fixed literary text. A game does both. No two readers click through quite the same version.</p>' +
+    '<p>The assignment asks for a medium from our daily media habits. Daily word puzzles are a familiar one: you get a small guessing game and a result to send to friends. “Rumpelstiltskin” is already a guessing game, so the fit was easy. There are four places where the format helps make the argument.</p>' +
+    '<h3>The answer box that will not take your answer</h3><p>On the first two days there is a text box you cannot type in. You may already know the answer, and the game will not let you give it. I wanted players to feel that, because it is the situation the whole tale is about.</p>' +
+    '<h3>The bars</h3><p>In every note before the third day the name is blacked out. Once you say it the bars disappear, including in the notes from the first night if you go back.</p>' +
+    '<h3>The rooms</h3><p>The three rooms of straw are also a chart. Each one is sized so that its area matches the carbon dioxide released by fossil fuels in 1900, 1960 and 2025.</p>' +
+    '<h3>The score, and passing it on</h3><p>Daily games end with a result to share. Here your score is shown next to the world’s, and sharing it puts you in the messenger’s role. Lesson 3.2 uses Walter Benjamin to suggest that social media is a new “community of listeners”, a return of oral storytelling. Lesson 2.2 says that fracturing “reintroduces ancestral flexibility” into a fixed literary text. I think a game does a bit of both, because each player offers different names and ends up with a slightly different version.</p>' +
   '</div></section>' +
 
   '<section><h2>Course ideas at work</h2><div class="body">' +
-    '<p>Jack Zipes writes that fairy tales are “filled with all sorts of power struggles over kingdoms, rightful rule, money, women, children and land”. “Rumpelstiltskin” has every item on that list, which is why it could carry this subject without being bent out of shape.</p>' +
+    '<p>Jack Zipes writes that fairy tales are “filled with all sorts of power struggles over kingdoms, rightful rule, money, women, children and land”. “Rumpelstiltskin” has almost every item on that list, which is why this subject fit into it without changing the plot much.</p>' +
     '<table><thead><tr><th>Idea</th><th>Lesson</th><th>Where it shows up</th></tr></thead><tbody>' +
     '<tr><td>Fracturing</td><td>2.2, 7.3</td><td>All six kinds of change, set out in the table above. The Grimms’ own three endings are shown and struck out before the new one.</td></tr>' +
     '<tr><td>Tale type, version, variant</td><td>2.2</td><td>ATU 500. The little man answers to his names from other countries if you type them.</td></tr>' +
-    '<tr><td>Editions and editing</td><td>3.2, 5.1</td><td>Every tale note is dated 1810, 1812, 1819, 1857 or 1884, so you can watch the text being changed: the spinning wheel, the ending, who finds the name.</td></tr>' +
+    '<tr><td>Editions and editing</td><td>3.2, 5.1</td><td>The notes about the tale are dated by edition, so you can see what the Grimms changed, such as the spinning wheel, the ending and who finds the name.</td></tr>' +
     '<tr><td>The Grimms’ sources</td><td>4.2</td><td>Dortchen Wild, in the first margin note. The “folk” was middle class.</td></tr>' +
-    '<tr><td>Discourse</td><td>3.1</td><td>The lists of names you are allowed to say, and the locked box. The tale itself is offered as a counter-discourse.</td></tr>' +
-    '<tr><td>Politics of the fairy tale</td><td>3.1</td><td>The king’s unpunished greed is accidentally political. This version is expressly so.</td></tr>' +
-    '<tr><td>Social mobility without change</td><td>5.1, 7.2</td><td>The miller’s daughter becomes a queen and nothing else about the kingdom moves. Here that is the problem, not the reward.</td></tr>' +
-    '<tr><td>Symbols and motifs</td><td>5.1, 9.1</td><td>Straw and gold. The rule of three. The forest as the place where what is hidden can be seen. The name.</td></tr>' +
-    '<tr><td>Fairy tale conventions</td><td>2.1</td><td>The vague setting is kept. The flat good and bad characters are deliberately not.</td></tr>' +
+    '<tr><td>Discourse</td><td>3.1</td><td>The lists of names you are allowed to say, and the locked box. I mean the tale as a small counter-discourse.</td></tr>' +
+    '<tr><td>Politics of the fairy tale</td><td>3.1</td><td>The king’s unpunished greed is accidentally political. My version is political on purpose.</td></tr>' +
+    '<tr><td>Social mobility without change</td><td>5.1, 7.2</td><td>The miller’s daughter becomes a queen and nothing else about the kingdom changes. In my version that is the problem.</td></tr>' +
+    '<tr><td>Symbols and motifs</td><td>5.1, 9.1</td><td>Straw and gold, the rule of three, the name, and the forest as the place where hidden things can be seen.</td></tr>' +
+    '<tr><td>Fairy tale conventions</td><td>2.1</td><td>I kept the vague setting but not the flat good and bad characters.</td></tr>' +
     '<tr><td>Oral, literary, digital</td><td>3.2</td><td>A tale that changes with its audience again, and is meant to be passed on.</td></tr>' +
     '</tbody></table>' +
   '</div></section>' +
@@ -124,7 +124,7 @@
   '</div></section>' +
 
   '<section><h2>Pictures and type</h2><div class="body">' +
-    '<p>No picture here was generated. Each one was drawn and printed between 1823 and 1909, is in the public domain, and has been recoloured into the two inks of the page.</p>' +
+    '<p>None of the pictures were generated. They were all drawn and printed between 1823 and 1909 and are in the public domain. They have been recoloured to match the two inks of the page.</p>' +
     cite([
       'Crane, Walter. Headpiece and tailpiece to “Rumpelstiltskin.” <em>Household Stories from the Collection of the Brothers Grimm</em>, translated by Lucy Crane, Macmillan, 1882. Scans from the Internet Archive, by way of Wikimedia Commons.',
       'Cruikshank, George. “Rumpel-stilts-kin.” Designed for <em>German Popular Stories</em>, 1823, the first English translation of the Grimms (Lesson 4.1). This printing from <em>Grimm’s Goblins</em>, 1876. Wikimedia Commons.',
