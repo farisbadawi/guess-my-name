@@ -1,5 +1,5 @@
 /* Guess My Name: the About page.
-   What was changed, why it is a game, which course ideas it leans on, and every source. */
+   What was changed, why it is a game, which course ideas it leans on, and the sources. */
 (function () {
   'use strict';
   var T = window.TALE;
@@ -19,7 +19,7 @@
   T.about.html =
   '<header class="scene-head">' +
     '<h1 class="scene-title">About this retelling</h1>' +
-    '<p class="about-lede">Guess My Name is my fractured version of the Brothers Grimm’s “Rumpelstiltskin”. I turned it into a story about the climate crisis and about how long it took the world to say out loud what causes it. This page explains what I changed and why I made it a game, and it lists the source for every fact.</p>' +
+    '<p class="about-lede">Guess My Name is my fractured version of the Brothers Grimm’s “Rumpelstiltskin”. I turned it into a story about the climate crisis and about how long it took the world to say out loud what causes it. This page explains what I changed and why I made it a game. My sources are at the bottom.</p>' +
     '<div class="actions" data-slot="back"></div>' +
   '</header>' +
 
@@ -30,7 +30,7 @@
     '<figcaption>Page 253 of the first edition, 1812, where “Rumpelstilzchen” begins. This is the Grimms’ own working copy, kept in Kassel. The handwriting in the margin is theirs, which is where the idea for the dated margin notes came from. The blackletter titles come from this page too.</figcaption></figure>' +
     '<p>Folklorists file the tale as type ATU 500, “The Name of the Supernatural Helper” (Lesson 2.2). Because it is a tale type, the same plot turns up in other countries with a differently named helper:</p>' +
     '<ul class="variants">' + variants + '</ul>' +
-    '<p>If you type one of these on the third day, the little man recognises it. Lesson 2.2 also pointed out that the index often labels a type by its Grimm version, which shows whose stories the cataloguers knew best. I liked that detail for this project, since it is another case of someone deciding which name becomes the official one.</p>' +
+    '<p>If you type one of these on the third day, the little man recognises it.</p>' +
   '</div></section>' +
 
   '<section><h2>What was fractured</h2><div class="body">' +
@@ -57,10 +57,9 @@
   '</div></section>' +
 
   '<section><h2>Why a guessing game</h2><div class="body">' +
-    '<p>The assignment asks for a medium from our daily media habits. Daily word puzzles are a familiar one: you get a small guessing game and a result to send to friends. “Rumpelstiltskin” is already a guessing game, so the fit was easy. There are four places where the format helps make the argument.</p>' +
+    '<p>The assignment asks for a medium from our daily media habits. Daily word puzzles are a familiar one: you get a small guessing game and a result to send to friends. “Rumpelstiltskin” is already a guessing game, so the fit was easy. There are three places where the format helps make the argument.</p>' +
     '<h3>The answer box that will not take your answer</h3><p>On the first two days there is a text box you cannot type in. You may already know the answer, and the game will not let you give it. I wanted players to feel that, because it is the situation the whole tale is about.</p>' +
-    '<h3>The bars</h3><p>In every note before the third day the name is blacked out. Once you say it the bars disappear, including in the notes from the first night if you go back.</p>' +
-    '<h3>The rooms</h3><p>The three rooms of straw are also a chart. Each one is sized so that its area matches the carbon dioxide released by fossil fuels in 1900, 1960 and 2025.</p>' +
+    '<h3>The bars and the rooms</h3><p>In every note before the third day the name is blacked out, and once you say it the bars disappear. The three rooms of straw are also a chart. Each one is sized so that its area matches the carbon dioxide released by fossil fuels in 1900, 1960 and 2025.</p>' +
     '<h3>The score, and passing it on</h3><p>Daily games end with a result to share. Here your score is shown next to the world’s, and sharing it puts you in the messenger’s role. Lesson 3.2 uses Walter Benjamin to suggest that social media is a new “community of listeners”, a return of oral storytelling. Lesson 2.2 says that fracturing “reintroduces ancestral flexibility” into a fixed literary text. I think a game does a bit of both, because each player offers different names and ends up with a slightly different version.</p>' +
   '</div></section>' +
 
