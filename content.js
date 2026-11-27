@@ -21,7 +21,7 @@
   scenes.push({
     id: 'cover', kind: 'cover', theme: 'night', rail: false, next: 'boast',
     h1: '<span>Guess</span><span>My</span><span>Name</span>',
-    lede: 'A short game that retells the fairy tale Rumpelstiltskin as a story about climate change. You play the miller’s daughter, and you have to find out the little man’s name.',
+    lede: 'This game is a condensed version of “Rumpelstiltskin” that reworks it as a climate change story. You take on the role of the miller’s daughter and try to discover the name of the little man.',
     begin: 'Begin the tale',
     byline: 'After tale no. 55 of the Brothers Grimm. A fractured fairy tale about the climate crisis, made for GMST 121.',
     art: ART.emblem
@@ -32,14 +32,14 @@
     id: 'boast', theme: 'night', title: 'Once Upon a Time', next: 'night-1',
     steps: [{
       tale: [
-        '<p class="aside-line primer">The story is on the left. Press the button under it to go on. The notes on the right connect it to the real world: a plain line is about the old fairy tale, and a gold line is about today.</p>',
-        'There was once a miller who was poor, but who had a beautiful daughter. One day he came to speak with the king, and to make himself seem important he said, “I have a daughter who can spin straw into gold.”',
+        '<p class="aside-line primer">The story is on the left. To continue, click on the button underneath. The notes on the right compare it with the real world, with the traditional fairy tale shown as a plain line and today shown in gold.</p>',
+        'There once was a poor miller who had a lovely daughter. To appear more important, he went to see the king and told him, “I have a daughter who can spin straw into gold.”',
         '“That is an art I like,” said the king. “Bring her to my castle tomorrow, and I will put her to the test.”'
       ],
       notes: [
-        { k: 'tale', y: '1857', h: 'This is how the tale opens in the Grimms’ last edition, and almost nothing on this page has been changed yet.' },
-        { k: 'tale', y: '1812', h: 'One of the Grimms’ sources for it was Dortchen Wild, a pharmacist’s daughter from Kassel who later married Wilhelm. So at least one of the “folk” behind this folk tale was a young middle-class woman.' },
-        { k: 'world', h: 'The miller promises wealth from nothing, and he is not the one who gets locked in the room. Keep an eye on the straw, because what straw is made of matters later.' }
+        { k: 'tale', y: '1857', h: 'This is how the Grimms’ last edition begins. Very little has been altered so far.' },
+        { k: 'tale', y: '1812', h: 'One of the Grimms’ sources for this story was Dortchen Wild. She was a pharmacist’s daughter from Kassel and later married Wilhelm. So at least one of the “folk” involved in this folk story was a young middle-class woman.' },
+        { k: 'world', h: 'It is the miller who claims he can produce wealth from nothing. However, it is not him who is locked in a room. Keep an eye on the straw, though, because what it is made of matters later on.' }
       ],
       act: { t: 'go', label: 'Go to the castle' }
     }]
@@ -50,19 +50,19 @@
     id: 'night-1', theme: 'night', title: 'The First Night', next: 'night-2', art: ART.spinning,
     steps: [{
       tale: [
-        'The king led the miller’s daughter into a room that was filled with straw. He gave her a spinning wheel and a reel and said, “Now get to work. If by morning you have not spun this straw into gold, you must die.” Then he locked the door himself, and she was alone.',
-        'She sat there and for her life did not know what to do. She had no idea how straw could be spun into gold, and she grew more and more afraid, until at last she began to cry.',
-        'Then the door opened, and a little man stepped in.',
+        'The king brought the miller’s daughter to a room full of straw. He handed her a spinning wheel and a reel and said, “Now get to work. If by morning you have not spun this straw into gold, you must die.” He then locked the door himself and left her alone.',
+        'She sat in the room and for the life of her could not decide what to do. She had no idea how to turn straw into gold, and she grew more and more afraid until eventually she started to cry.',
+        'Suddenly the door opened and a little man entered.',
         '<p><span class="said">“Good evening, Mistress Miller. What will you give me if I spin it for you?”</span></p>'
       ],
       widget: { type: 'rooms', n: 1 },
       notes: [
-        { k: 'tale', y: '1812', h: 'The first edition has no spinning wheel. The straw simply turns to gold, and the Grimms added the machine in later editions.' },
-        { k: 'world', y: '1900', h: 'The first room is drawn to scale. In 1900, burning ' + N + ' put about 2 billion tonnes of carbon dioxide into the air.' }
+        { k: 'tale', y: '1812', h: 'In the first edition, the spinning wheel was not part of the story. The straw was transformed directly into gold, and the wheel was only added in later editions.' },
+        { k: 'world', y: '1900', h: 'The first room is to scale. Approximately 2 billion tonnes of carbon dioxide were emitted into the atmosphere from burning ' + N + ' in 1900.' }
       ],
       act: { t: 'choose', options: [{ label: 'Give him your necklace', spin: true }] }
     }, {
-      tale: ['The little man took the necklace and sat down at the wheel, and by morning all the straw was spun and every spool was full of gold.'],
+      tale: ['The little man took the necklace and sat at the wheel. By morning all the straw had been spun and each reel was packed with gold.'],
       act: { t: 'go', label: 'Wait for morning' }
     }]
   });
@@ -71,18 +71,18 @@
     id: 'night-2', theme: 'night', title: 'The Second Night', next: 'night-3',
     steps: [{
       tale: [
-        'At sunrise the king came, and when he saw the gold he was astonished and glad. But his heart only grew greedier. He had the miller’s daughter taken to a second room filled with straw, a much larger one, and ordered her to spin that too in a single night, if she valued her life.',
-        'She did not know what to do, and she wept. Once more the door opened.',
+        'As dawn broke, the king arrived and was astonished and delighted to see the gold. But his heart only grew greedier. He then ordered the miller’s daughter to be taken to another straw-filled room, this one far bigger, and commanded her to spin this too within one night or she would lose her life.',
+        'Again, she was at a loss and began to cry. Once more, the door opened.',
         '<p><span class="said">“What will you give me if I spin this straw into gold for you?”</span></p>'
       ],
       widget: { type: 'rooms', n: 2 },
       notes: [
-        { k: 'tale', y: '1812', h: '“His heart only grew greedier” is already in the first edition. The king is never punished for it, and he ends the tale richer and married.' },
-        { k: 'world', y: '1960', h: 'The second room, to the same scale: about 9 billion tonnes in a year.' }
+        { k: 'tale', y: '1812', h: 'The line “His heart only grew greedier” already appears in the first edition. Unfortunately, the king is never punished for his greed. Indeed, he finishes up both wealthier and married.' },
+        { k: 'world', y: '1960', h: 'The second room is also to scale. Approximately 9 billion tonnes were emitted that year.' }
       ],
       act: { t: 'choose', options: [{ label: 'Give him the ring from your finger', spin: true }] }
     }, {
-      tale: ['The little man took the ring and set the wheel whirring again, and by morning he had spun all the straw into glittering gold.'],
+      tale: ['The little man took the ring and set the wheel spinning again. By morning all the straw had been spun into glittering gold.'],
       act: { t: 'go', label: 'Wait for morning' }
     }]
   });
@@ -91,13 +91,13 @@
     id: 'night-3', theme: 'night', title: 'The Third Night', next: 'debt',
     steps: [{
       tale: [
-        'The king was glad beyond measure at the sight, but he still did not have gold enough. He had her taken into a still larger room filled with straw and said, “You must spin this tonight as well. If you succeed, you shall be my wife.” To himself he thought: she may be only a miller’s daughter, but I will not find a richer wife in the whole world.',
-        'When she was alone, the little man came for the third time.',
+        'Whilst the king was ecstatic at this result, he still did not have enough gold. He ordered the girl to be taken to an even bigger straw-filled room. “Spin this tonight too,” he commanded, “and if you succeed, you shall be my wife.” She might only be a miller’s daughter, he thought to himself, but he would not find a richer wife in the whole world.',
+        'Once she was alone, the little man visited her for the third time.',
         '<p><span class="said">“What will you give me if I spin the straw this time?”</span></p>'
       ],
       widget: { type: 'rooms', n: 3 },
       notes: [
-        { k: 'world', y: '2025', h: 'The third room is about 39 billion tonnes in a year. The three boxes are a chart. The area of each one is what was burned that year.' }
+        { k: 'world', y: '2025', h: 'The third room represents approximately 39 billion tonnes in a year. The boxes form a graph, and the area of each box shows how much was burnt that year.' }
       ],
       act: { t: 'choose', options: [{ label: '“I have nothing left to give”' }] }
     }, {
@@ -107,10 +107,10 @@
         { label: 'Refuse', ghost: true, dead: 'She ran to the door. It was locked, and the king had the key.' }
       ] }
     }, {
-      tale: ['“Who knows whether that will ever happen?” thought the miller’s daughter. She did not know how else to help herself, so she promised the little man what he wanted, and he spun the straw into gold once more.'],
+      tale: ['“Who knows whether that will ever happen?” mused the miller’s daughter. As she could not think of any other way to help herself, she promised the little man what he wanted, and he again spun the straw into gold.'],
       notes: [
-        { k: 'tale', y: '1857', h: '“Who knows whether that will ever happen?” is the Grimms’ line. I left it alone because it already sounds like every argument for paying later.' },
-        { k: 'world', h: 'She paid first with something she could spare and then with something she treasured. The third payment was a person who had not been born yet and could not be asked.' }
+        { k: 'tale', y: '1857', h: '“Who knows whether that will ever happen?” is how the Grimms phrased it. As it already seems to encompass every future argument for paying later, I chose not to alter it.' },
+        { k: 'world', h: 'She first gave up something that was not so precious to her and then something that was. The third payment, though, was somebody who had not yet been born and therefore could not be asked.' }
       ],
       act: { t: 'go', label: 'Wait for morning' }
     }]
@@ -121,23 +121,23 @@
     id: 'debt', theme: 'night', title: 'A Year Later', next: 'day-1',
     steps: [{
       tale: [
-        'When the king came in the morning and found everything as he had wished, he married her, and the miller’s beautiful daughter became a queen.',
-        'A year later she brought a beautiful child into the world. She thought no more about the little man. But suddenly he stepped into her room.',
+        'When the king came to visit in the morning and saw that all was as he required, he married the girl. The miller’s lovely daughter thus became a queen.',
+        'One year later she gave birth to a lovely child. She no longer thought about the little man. Yet suddenly he appeared in her room once again.',
         '<p><span class="said">“Now give me what you promised.”</span></p>'
       ],
       notes: [
-        { k: 'tale', y: '1857', h: 'The poor girl becomes a queen, but nothing else about the kingdom changes. The same king is in charge and he still wants gold.' },
-        { k: 'world', y: '2021', h: 'A child born in 2020 will live through two to seven times as many climate extremes as someone born in 1960, heatwaves most of all, if governments do only what they have pledged.' }
+        { k: 'tale', y: '1857', h: 'Although the poor girl has become a queen, there are no other changes within the kingdom. The same king is still in charge and remains as greedy for gold as ever.' },
+        { k: 'world', y: '2021', h: 'Those born in 2020 will experience two to seven times as many climate-related extreme weather events as those born in 1960. Most of these will be heat waves. This is provided that governments merely fulfil their current pledges.' }
       ],
       act: { t: 'choose', options: [{ label: 'Offer him all the riches of the kingdom' }] }
     }, {
       tale: [
         '<p><span class="said">“No. Something living is dearer to me than all the treasures of the world.”</span></p>',
-        'Then the queen began to weep so bitterly that the little man took pity on her.',
+        'The queen then began to sob so bitterly that the little man felt compassion for her.',
         '<p><span class="said">“I will give you three days. If by then you know my name, you may keep your child.”</span></p>'
       ],
       notes: [
-        { k: 'tale', y: '1857', h: 'Every word of that refusal is the Grimms’. It is strange that the villain is the one character who says a living thing is worth more than gold, and he is also the only one who keeps every promise he makes.' }
+        { k: 'tale', y: '1857', h: 'All of this is again from the Grimms. It is intriguing that it is the wicked character who recognises that living things are worth more than gold. He is also the only character who keeps all his promises.' }
       ],
       act: { t: 'go', label: 'Begin the first day' }
     }]
@@ -163,9 +163,9 @@
     id: 'day-1', theme: 'day', title: 'The First Day', next: 'day-2',
     steps: [{
       tale: [
-        'The queen lay awake the whole night, thinking of every name she had ever heard. When the little man came the next day she began with Caspar, Melchior and Balthazar, and then said, one after another, all the names she knew.',
-        'They were the names everyone in the kingdom knew. Heralds had cried them in every square since before she was born, and nobody had thought to ask who paid the heralds.',
-        '<p class="aside-line">Choose a name to offer him.</p>'
+        'Throughout the night the queen pondered over all the names she had ever heard. The following day she started with “Caspar”, then “Melchior”, then “Balthazar”, and carried on like that, listing every name she could think of.',
+        'These were names everyone in the kingdom was familiar with. Since before the girl’s birth, heralds had been shouting them out in every square, yet no one had ever questioned who was paying the heralds.',
+        '<p class="aside-line">Select a name to present to the little man.</p>'
       ],
       widget: day({
         type: 'names', id: 'd1', next: 'Let the sun go down', to: 'day-2',
@@ -182,7 +182,7 @@
         ]
       }),
       notes: [
-        { k: 'tale', y: '1857', h: 'Three days of guessing follow three nights of spinning. That pattern of threes is the Grimms’, but the names in bold on this page are from our world.' }
+        { k: 'tale', y: '1857', h: 'Three days of guessing follow three nights of spinning. Although the threes come from the Grimms’ story, the names in bold on this page relate to our world.' }
       ]
     }]
   });
@@ -191,8 +191,8 @@
     id: 'day-2', theme: 'day', title: 'The Second Day', next: 'day-3',
     steps: [{
       tale: [
-        'On the second day she had inquiries made through all the country round as to what people were called there, and she offered the little man the most uncommon and curious names she was brought. “Perhaps your name is Shortribs, or Sheepshanks, or Laceleg?”',
-        'The most curious names of all came from the great councils, where every kingdom in the world met once a year, and where no word could be written down unless every kingdom agreed to it.'
+        'On the second day, she arranged for information to be gathered from across the surrounding country regarding local names. She then gave the little man the oddest and most unusual names she had been told. “Perhaps your name is Shortribs, or Sheepshanks, or Laceleg?”',
+        'The most unusual names originated from the grand councils. These were meetings which occurred once a year and brought together all the kingdoms in the world, and no word could be written down unless every kingdom approved of it.'
       ],
       widget: day({
         type: 'names', id: 'd2', next: 'Let the sun go down', to: 'day-3',
@@ -209,7 +209,7 @@
         ]
       }),
       notes: [
-        { k: 'tale', y: '1857', h: 'The second day’s names are meant to be strange. In the Grimms’ German they are grotesque on purpose.' }
+        { k: 'tale', y: '1857', h: 'The names in the second day’s list are meant to be unusual. In the Grimms’ German they are deliberately grotesque.' }
       ]
     }]
   });
@@ -218,26 +218,26 @@
     id: 'day-3', theme: 'day', title: 'The Third Day', next: 'named', art: ART.fire,
     steps: [{
       tale: [
-        'On the third day the messenger came back and said: “I have not been able to find a single new name. But as I came round a high mountain at the edge of the forest, where the fox and the hare say goodnight to each other, I saw a little house. In front of the house a fire was burning, and around the fire a ridiculous little man was hopping on one leg and singing:”',
+        'On the third day, the messenger returned and reported that he had not found a single new name. However, while rounding a tall mountain at the forest’s edge, where the fox and the hare bid each other goodnight, he had noticed a tiny house. In front of it there was a fire, and around the fire a ridiculous little man was hopping on one leg and singing:',
         '<blockquote class="song"><span>“Today I drill, tomorrow burn,</span><span>the next I’ll have the young queen’s child.</span><span>Ha! glad am I that none will learn</span><span>that <mark class="hl">Fossil Fuel</mark> is what I’m styled.”</span></blockquote>'
       ],
       notes: [
-        { k: 'tale', y: '1884', h: 'Margaret Hunt’s translation of the Grimms’ verse: <q>To-day I bake, to-morrow brew, the next I’ll have the young Queen’s child. Ha! glad am I that no one knew that Rumpelstiltskin I am styled.</q> I changed his two chores, one rhyme and the name.' },
-        { k: 'tale', y: '1812', h: 'Who finds the name keeps changing. It is a maid in the Grimms’ manuscript of 1810 and the king, out hunting, in 1812. From 1819 it is a messenger the queen sends herself. Whoever it is, the tale never tells us what they are called.' }
+        { k: 'tale', y: '1884', h: 'Margaret Hunt’s translation of the Grimms’ verse: <q>To-day I bake, to-morrow brew, the next I’ll have the young Queen’s child. Ha! glad am I that no one knew that Rumpelstiltskin I am styled.</q> I have altered his two chores, changed one rhyme and replaced the name.' },
+        { k: 'tale', y: '1812', h: 'Across the editions, the person who discovers the name varies. In the Grimms’ 1810 manuscript it is a maid. In 1812 it is the king, who is out hunting. From 1819 it is a messenger whom the queen sends herself. Whoever it is, the story never reveals their name.' }
       ],
       act: { t: 'go', label: 'Ask if the song is real' }
     }, {
       tale: [
-        'It is real. Here is the paper it was sung from.',
-        '<div class="memo"><div class="memo-head"><span>Exxon Research and Engineering Company</span><span>1978</span></div><blockquote>“… there is general scientific agreement that the most likely manner in which mankind is influencing the global climate is through carbon dioxide release from the burning of fossil fuels.”</blockquote><p>James F. Black, a senior scientist at Exxon, in the written version of a talk he gave inside the company in May 1978. It updated the briefing he had given Exxon’s management committee the summer before. Reporters published it in 2015.</p></div>'
+        'It is all true. Below is the paper the song was sung from.',
+        '<div class="memo"><div class="memo-head"><span>Exxon Research and Engineering Company</span><span>1978</span></div><blockquote>“… there is general scientific agreement that the most likely manner in which mankind is influencing the global climate is through carbon dioxide release from the burning of fossil fuels.”</blockquote><p>James F. Black, senior scientist at Exxon. This is a written version of a presentation he made internally at Exxon in May 1978. It was an update of a similar presentation he had made to Exxon’s management committee during the preceding summer. Journalists released it in 2015.</p></div>'
       ],
       notes: [
-        { k: 'world', y: '2015', h: 'The fire was already burning in 1977, and the messenger did not reach the queen until 2015. That leaves thirty-eight years of guessing in between.' }
+        { k: 'world', y: '2015', h: 'The fire had been burning since 1977, but it was not until 2015 that the messenger brought the message to the queen. That means there were thirty-eight years of guessing in between.' }
       ],
       act: { t: 'go', label: 'Send for the little man' }
     }, {
       tale: [
-        'You may think how glad the queen was when she heard the name. Soon afterwards the little man came in.',
+        'You can imagine how relieved the queen was to finally have the name. Shortly afterwards, the little man appeared once again.',
         '<p><span class="said">“Now, Mistress Queen, what is my name?”</span></p>'
       ],
       widget: {
@@ -254,7 +254,7 @@
         ]
       },
       notes: [
-        { k: 'tale', y: '1857', h: 'The Grimms’ queen makes him wait. “Is your name Conrad?” “No.” “Is your name Harry?” “No.” You can make him wait too, and he answers to more names than you might expect.' }
+        { k: 'tale', y: '1857', h: 'The Grimms’ queen makes the little man wait for her reply. “Is your name Conrad?” she asks. “No.” “Is your name Harry?” she continues. “No.” Likewise, you can make the little man wait, and he responds to more names than you might expect.' }
       ]
     }]
   });
@@ -265,14 +265,14 @@
     steps: [{
       tale: [
         '“The devil has told you that!” shrieked the little man. “The devil has told you that!”',
-        'But the devil had nothing to do with it. A messenger had told her, and the messenger had only repeated the little man’s own song.'
+        'However, it was not the devil who had told the queen. She had heard it from a messenger, who had simply repeated the little man’s own song.'
       ],
       notes: [
-        { k: 'world', y: '2009', h: 'Weeks before a summit, climate scientists’ private emails were stolen and published as proof of a hoax. Official investigations cleared the scientists of fraud. Blaming the devil for the message is what the little man does here too.' }
+        { k: 'world', y: '2009', h: 'Weeks before a climate summit, climate scientists’ confidential e-mails were illicitly obtained and released as evidence of a hoax. Subsequent official enquiries found that the scientists had not been fraudulent. Blaming the devil for the message is exactly what the little man does here.' }
       ],
       act: { t: 'go', label: 'See how it ends' }
     }, {
-      tale: ['The Grimms could never quite settle what happens to him next. They wrote it three ways.'],
+      tale: ['The Grimms could never quite settle on what should happen to the little man next. They devised three different endings.'],
       sideArt: ART.court,
       widget: { type: 'endings', list: [
         { y: '1810', t: 'He flies out of the window on a cooking ladle.' },
@@ -281,13 +281,13 @@
         { y: '2026', t: 'He does none of these things.', now: true }
       ] },
       notes: [
-        { k: 'tale', h: 'To fracture a tale is to change a piece of it on purpose so that it means something new. The Grimms changed their own ending twice, so a fourth version seemed fair.' }
+        { k: 'tale', h: 'Fracturing a tale involves intentionally altering part of it so that it acquires a new meaning. As the Grimms themselves altered their ending twice, it seemed fair to produce a fourth version.' }
       ],
       act: { t: 'go', label: 'What does he do?' }
     }, {
       tale: [
-        'He stamped his foot, but the floor held, because it was a good floor and he had spun it himself.',
-        'Then he straightened his coat and bowed to the queen.',
+        'He stamped his foot, but the floor did not give way, because it was a good floor and he had spun it himself.',
+        'The little man then adjusted his coat and bowed to the queen.',
         '<p><span class="said">“Very well. That was my name. From today you may call me something else.”</span></p>'
       ],
       widget: { type: 'rebrand', list: [
@@ -297,35 +297,35 @@
         { name: 'Transition Fuel', was: 'gas, most years' }
       ] },
       notes: [
-        { k: 'world', y: '2023', h: 'Dubai, the 28th summit, chaired by the head of a national oil company. For the first time a summit decision calls on the world to move away from ' + N + '.' },
-        { k: 'world', y: '2026', h: 'No summit has said it since. In 2025 more than 80 countries asked for a plan and the final text left the words out. In November 2026 the 31st summit ended with no agreement at all after the draft dropped every mention of ' + N + '.' },
-        { k: 'world', y: '2017', h: 'Sometimes a new name is real. DONG, short for Danish Oil and Natural Gas, renamed itself Ørsted, sold its oil and gas fields, and now makes most of its power from wind.' }
+        { k: 'world', y: '2023', h: 'Dubai hosted the 28th summit, which was chaired by the head of a national oil company. For the first time, a summit decision called on the world to move away from ' + N + '.' },
+        { k: 'world', y: '2026', h: 'Yet no summit has done so since. Although over 80 countries requested a plan in 2025, the final text left the words out. Then in November 2026 the 31st summit concluded with no agreement at all, after the draft had removed every mention of ' + N + '.' },
+        { k: 'world', y: '2017', h: 'Sometimes, however, the new name is genuine. DONG (Danish Oil and Natural Gas) rebranded itself as Ørsted. It then sold off its oil and gas fields and now produces most of its power from wind.' }
       ],
       act: { t: 'go', label: 'And the queen?' }
     }, {
       tale: [
-        'The queen looked about her. Her crown was gold from the first night. The walls were gold from the second. The bread on her table, and the lamp beside it, and the road to the castle door had all been spun in the third room, the largest one.',
-        'She had kept her child, but she had not unspun the gold.'
+        'The queen looked around her. Her crown had been spun into gold on the first night, and the walls on the second. The bread and lamp on her table, as well as the path to the castle door, had all been spun in the third room, the largest one.',
+        'Whilst she had managed to keep her child, she had not unspun the gold.'
       ],
       notes: [
-        { k: 'world', y: '2025', h: 'Coal, oil and gas still supplied 86% of the world’s energy.' },
-        { k: 'tale', y: '1857', h: 'In the Grimms’ tale the miller, the king and the queen all keep what the little man made for them, and only he is punished. I did not think a version about us could let those three off that easily.' }
+        { k: 'world', y: '2025', h: 'Coal, oil and gas still account for 86% of the world’s energy supply.' },
+        { k: 'tale', y: '1857', h: 'In the Grimms’ version, the miller, king and queen all keep the things the little man makes for them. Only he is punished. I felt that a version about us should not let these three off so easily.' }
       ],
       act: { t: 'go', label: 'And the child?' }
     }, {
       tale: [
-        'The child had been promised away before she was born, and nobody had asked her. When she grew up she learned the name as well.',
-        'She did not offer the little man treasure, and she did not weep. She went to find a judge, and she took the little man with her, and the king, and the miller who had made the boast.'
+        'Before she was even born, the child had been promised away, and no attempt had been made to consult her. When she grew up, she learnt the name as well.',
+        'Unlike her mother, she did not offer the little man treasure, nor did she cry. Instead, she went to seek out a judge and took along the little man, the king and the miller who had made the boast.'
       ],
       notes: [
-        { k: 'world', y: '2023', h: 'Sixteen young people sued the state of Montana for backing ' + N + ' without counting the cost to their future. They won, and in 2024 the state’s highest court upheld it.' },
-        { k: 'world', y: '2025', h: 'A campaign begun by 27 law students in Vanuatu reached the International Court of Justice. Its opinion says that a country which fails to protect the climate, including by licensing or subsidising ' + N + ', may be breaking international law.' }
+        { k: 'world', y: '2023', h: 'In the USA, sixteen young people successfully sued the state of Montana for failing to consider the impact on their future when supporting ' + N + '. Montana’s Supreme Court confirmed this ruling in 2024.' },
+        { k: 'world', y: '2025', h: 'A group of 27 law students in Vanuatu started a campaign that eventually reached the International Court of Justice. The court’s advisory opinion is that a country which fails to protect the climate, for example by licensing or subsidising ' + N + ', may be violating international law.' }
       ],
       act: { t: 'go', label: 'How does that end?' }
     }, {
       tale: [
-        '<p class="closing">No edition has an ending for that yet.</p>',
-        'In every version the name is found by someone the tale never names. It is a maid in one, the king out hunting in another, and a messenger in the last. You know what he is called now, so the messenger’s job passes to you.'
+        '<p class="closing">No edition has an ending for this yet.</p>',
+        'In every version of the story, the name is discovered by someone the tale never names. In one it is a maid; in another, the king out hunting; in the last, a messenger. Now that you know what he is called, it is your turn to be the messenger.'
       ],
       widget: { type: 'finish', share: 'Pass the name on', score: 'See the score', about: 'About this retelling', again: 'Start again from the cover' }
     }]
