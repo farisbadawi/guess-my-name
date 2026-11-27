@@ -38,7 +38,7 @@
       ],
       notes: [
         { k: 'tale', y: '1857', h: 'This is how the tale opens in the Grimms’ last edition, and almost nothing on this page has been changed yet.' },
-        { k: 'tale', y: '1812', h: 'One of the Grimms’ sources for it was Dortchen Wild, a pharmacist’s daughter from Kassel who later married Wilhelm. The “folk” behind this folk tale was a young middle-class woman.' },
+        { k: 'tale', y: '1812', h: 'One of the Grimms’ sources for it was Dortchen Wild, a pharmacist’s daughter from Kassel who later married Wilhelm. So at least one of the “folk” behind this folk tale was a young middle-class woman.' },
         { k: 'world', h: 'The miller promises wealth from nothing, and he is not the one who gets locked in the room. Keep an eye on the straw, because what straw is made of matters later.' }
       ],
       act: { t: 'go', label: 'Go to the castle' }
@@ -97,7 +97,7 @@
       ],
       widget: { type: 'rooms', n: 3 },
       notes: [
-        { k: 'world', y: '2025', h: 'The third room is about 39 billion tonnes in a year. The three boxes work as a chart, with the area of each showing what was burned that year.' }
+        { k: 'world', y: '2025', h: 'The third room is about 39 billion tonnes in a year. The three boxes are a chart. The area of each one is what was burned that year.' }
       ],
       act: { t: 'choose', options: [{ label: '“I have nothing left to give”' }] }
     }, {
@@ -198,7 +198,7 @@
         type: 'names', id: 'd2', next: 'Let the sun go down', to: 'day-3',
         list: [
           { name: 'Anthropogenic Emissions', note: { k: 'world', y: '2015', h: 'The Paris Agreement, adopted by nearly every country on Earth, never uses the words ' + N + ', coal or oil. “Gas” appears only inside “greenhouse gas”. The text talks about emissions without saying what they come from.' } },
-          { name: 'Net Zero by Mid-Century', note: { k: 'world', h: 'This is a deadline for when the room should stop filling. It leaves out who is filling it.' } },
+          { name: 'Net Zero by Mid-Century', note: { k: 'world', h: 'It sets a date for when the room should stop filling and says nothing about who is filling it.' } },
           { name: 'Natural Gas', reply: '“That is what one of my brothers likes to be called. It is not my name.”', note: { k: 'world', h: 'It is mostly methane. “Natural” makes it sound cleaner than it is, and the industry has long sold it as a “bridge fuel”.' } },
           { name: 'Unabated Coal Power', reply: '“That is my eldest brother, and only when he is unabated. It is not my name.”', note: { k: 'world', y: '2021', h: 'Glasgow, the 26th summit: the first summit decision ever to call for burning less coal. What it asks for is a <q>phasedown of unabated coal power</q>.' } }
         ],
@@ -223,7 +223,7 @@
       ],
       notes: [
         { k: 'tale', y: '1884', h: 'Margaret Hunt’s translation of the Grimms’ verse: <q>To-day I bake, to-morrow brew, the next I’ll have the young Queen’s child. Ha! glad am I that no one knew that Rumpelstiltskin I am styled.</q> I changed his two chores, one rhyme and the name.' },
-        { k: 'tale', y: '1812', h: 'Who finds the name keeps changing. In the Grimms’ manuscript of 1810 it is a maid. In 1812 it is the king, out hunting. From 1819 it is a messenger the queen sends herself. Whoever it is, the tale never tells us what they are called.' }
+        { k: 'tale', y: '1812', h: 'Who finds the name keeps changing. It is a maid in the Grimms’ manuscript of 1810 and the king, out hunting, in 1812. From 1819 it is a messenger the queen sends herself. Whoever it is, the tale never tells us what they are called.' }
       ],
       act: { t: 'go', label: 'Ask if the song is real' }
     }, {
