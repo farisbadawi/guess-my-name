@@ -218,7 +218,7 @@ body[data-theme="night"] .note.world{border-top-color:var(--gold)}
 .room figcaption{font-family:var(--world);font-size:.76rem;line-height:1.3;color:var(--fg-soft);margin-top:.7rem;white-space:nowrap}
 .room figcaption b{display:block;color:var(--fg);font-weight:700;font-size:.86rem;font-variant-numeric:tabular-nums}
 .rooms-key{display:flex;align-items:center;gap:.65rem;font-family:var(--world);font-size:.8rem;line-height:1.45;color:var(--fg-soft);margin-top:1.1rem!important;max-width:30rem}
-.key-art{display:flex;gap:3px;flex:none}.rooms-key .bale{width:24px;height:15px}.rooms-key .bar::before{opacity:0}.rooms-key .bar::after{opacity:1;transform:none}
+.key-art{display:flex;gap:3px;flex:none}.rooms-key .bale{width:24px;height:15px}.rooms-key .ingot::before{opacity:0}.rooms-key .ingot::after{opacity:1;transform:none}
 .whir{font-style:italic;color:var(--voice);min-height:1.7em}
 .whir span{opacity:0;transition:opacity .35s}
 .whir span.on{opacity:1}

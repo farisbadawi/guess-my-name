@@ -244,7 +244,7 @@
     fig.setAttribute('role', 'img');
     fig.setAttribute('aria-label', T.roomsAlt(cfg.n));
     api.tale.appendChild(fig);
-    var key = el('p', 'rooms-key', '<span class="key-art" aria-hidden="true"><i class="bale"></i><i class="bale bar"></i></span><span>' + T.roomsKey + '</span>');
+    var key = el('p', 'rooms-key', '<span class="key-art" aria-hidden="true"><i class="bale"></i><i class="bale ingot"></i></span><span>' + T.roomsKey + '</span>');
     api.tale.appendChild(key);
     var whir = el('p', 'whir', '<span>Whir,</span> <span>whir,</span> <span>whir.</span>');
     whir.setAttribute('aria-hidden', 'true');
