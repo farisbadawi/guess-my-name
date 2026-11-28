@@ -45,7 +45,7 @@
       var said = !!state.named, k = 0;
       if (s.dataset.painted !== String(said)) {
         s.innerHTML = s.dataset.n.split('').map(function (c) {
-          return c === ' ' ? '<i class="gap"> </i>' : '<i style="--i:' + (k++) + '">' + (said ? c : 'x') + '</i>';
+          return c === ' ' ? '<i class="gap">&nbsp;</i>' : '<i style="--i:' + (k++) + '">' + (said ? c : 'x') + '</i>';
         }).join('');
         s.dataset.painted = String(said);
         if (said && (fresh || s.dataset.fresh)) s.classList.add('fresh');
