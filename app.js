@@ -39,10 +39,19 @@
   function byId(id) { for (var i = 0; i < T.scenes.length; i++) if (T.scenes[i].id === id) return T.scenes[i]; return null; }
 
   /* the withheld name: a bar until it has been said */
-  function paintNames(root) {
+  function paintNames(root, fresh) {
     (root || document).querySelectorAll('.rn[data-n]').forEach(function (s) {
-      if (state.named) { s.textContent = s.dataset.n; s.classList.add('said-it'); s.removeAttribute('aria-label'); }
-      else { s.textContent = s.dataset.n.replace(/\S/g, 'x'); s.classList.remove('said-it'); s.setAttribute('aria-label', 'a name, left out'); }
+      // one slot per letter, like any word game; the letters drop in once the name is said
+      var said = !!state.named, k = 0;
+      if (s.dataset.painted !== String(said)) {
+        s.innerHTML = s.dataset.n.split('').map(function (c) {
+          return c === ' ' ? '<i class="gap"> </i>' : '<i style="--i:' + (k++) + '">' + (said ? c : 'x') + '</i>';
+        }).join('');
+        s.dataset.painted = String(said);
+        if (said && fresh) s.classList.add('fresh');
+      }
+      if (said) { s.classList.add('said-it'); s.removeAttribute('aria-label'); s.removeAttribute('title'); }
+      else { s.classList.remove('said-it'); s.setAttribute('aria-label', 'a name, left blank'); s.setAttribute('title', 'A name, left blank until you say it'); }
     });
   }
   function noteEl(n, enter) {
@@ -215,21 +224,28 @@
   var lastSpin = null;
 
   /* three rooms of straw, drawn to scale: area = what was burned that year */
+  /* one bale = one billion tonnes of CO2; bales stack from the floor up, so the count is the chart */
   W.rooms = function (cfg, api) {
-    var roots = T.rooms.map(function (r) { return Math.sqrt(r.gt); });
-    var total = roots.reduce(function (a, b) { return a + b; }, 0);
     var fig = el('div', 'rooms');
     var boxes = T.rooms.map(function (r, i) {
       var f = el('figure', 'room' + (i < cfg.n - 1 ? ' gold' : '') + (i > cfg.n - 1 ? ' waiting' : ''));
-      f.style.margin = 0;
-      f.style.setProperty('--k', (roots[i] / total * 90).toFixed(2));
-      f.appendChild(el('div', 'box'));
+      var n = Math.round(r.gt), walls = el('div', 'walls'), stack = el('div', 'stack');
+      stack.style.setProperty('--cols', r.cols);
+      for (var k = 0; k < n; k++) {
+        var b = el('i', 'bale');
+        b.style.setProperty('--d', Math.round(k * 1700 / n) + 'ms');
+        stack.appendChild(b);
+      }
+      walls.appendChild(stack);
+      f.appendChild(walls);
       f.appendChild(el('figcaption', null, '<b>' + r.year + '</b>' + r.cap));
       fig.appendChild(f); return f;
     });
     fig.setAttribute('role', 'img');
     fig.setAttribute('aria-label', T.roomsAlt(cfg.n));
     api.tale.appendChild(fig);
+    var key = el('p', 'rooms-key', '<span class="key-art" aria-hidden="true"><i class="bale"></i><i class="bale bar"></i></span><span>' + T.roomsKey + '</span>');
+    api.tale.appendChild(key);
     var whir = el('p', 'whir', '<span>Whir,</span> <span>whir,</span> <span>whir.</span>');
     whir.setAttribute('aria-hidden', 'true');
     api.tale.appendChild(whir);
@@ -325,7 +341,7 @@
       say(verdict.reply);
       if (verdict.note) { var ne = noteEl(verdict.note, true); api.margin.insertBefore(ne, api.margin.firstChild); paintNames(ne); }
       if (verdict.ok) {
-        busy = true; state.named = true; save(); paintNames(document);
+        busy = true; state.named = true; save(); paintNames(document, true);
         input.disabled = true; form.querySelector('button').disabled = true;
         wait(1500).then(function () { go(cfg.to); });
       } else {

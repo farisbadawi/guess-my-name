@@ -393,11 +393,12 @@
       { id: 'named', label: 'The ending' }
     ],
     rooms: [
-      { year: 1900, gt: 1.97, cap: '2 billion t' },
-      { year: 1960, gt: 9.38, cap: '9 billion t' },
-      { year: 2025, gt: 39.0, cap: '39 billion t of CO₂' }
+      { year: 1900, gt: 1.97, cols: 2, cap: '2 billion tonnes' },
+      { year: 1960, gt: 9.38, cols: 3, cap: '9 billion tonnes' },
+      { year: 2025, gt: 39.0, cols: 8, cap: '39 billion tonnes' }
     ],
-    roomsAlt: function (n) { return 'A chart drawn as rooms of straw. ' + ['One small room: 1900, 2 billion tonnes of carbon dioxide.', 'Two rooms: 1900, 2 billion tonnes, and 1960, 9 billion tonnes, more than four times the size.', 'Three rooms: 1900, 2 billion tonnes. 1960, 9 billion. 2025, 39 billion, far larger than the other two together.'][n - 1]; },
+    roomsKey: 'Each bale, and each bar of gold, is a billion tonnes of carbon dioxide from burning ' + N + ' in one year.',
+    roomsAlt: function (n) { return 'A chart drawn as rooms stacked with straw bales, one bale for every billion tonnes of carbon dioxide. ' + ['One small room: 1900, 2 billion tonnes of carbon dioxide.', 'Two rooms: 1900, 2 billion tonnes, and 1960, 9 billion tonnes, more than four times the size.', 'Three rooms: 1900, 2 billion tonnes. 1960, 9 billion. 2025, 39 billion, far larger than the other two together.'][n - 1]; },
     judge: judge, scoreHTML: scoreHTML, shareText: shareText, about: about, N: N, ART: ART
   };
 })();

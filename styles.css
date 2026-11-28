@@ -152,8 +152,13 @@ body[data-theme="night"] .note.world{border-top-color:var(--gold)}
 .note cite{font-style:normal;color:var(--fg-faint);font-size:.8rem;display:block;margin-top:.3rem}
 
 /* the withheld name */
-.rn{background:var(--fg-soft);color:transparent;border-radius:2px;user-select:none;padding:0 .06em;transition:background-color .9s var(--ease) .15s,color .9s var(--ease) .15s}
-.rn.said-it{background:rgba(244,196,49,.32);color:inherit;user-select:auto}
+.rn{white-space:nowrap;user-select:none;border-radius:2px;transition:background-color .9s var(--ease) .4s}
+.rn i{font-style:normal;display:inline-block;min-width:.58em;margin-right:.14em;text-align:center;color:transparent;border-bottom:1.5px solid var(--fg-soft);line-height:1.05}
+.rn i.gap{min-width:.32em;border-bottom:0}
+.rn.said-it{background:rgba(244,196,49,.32);user-select:auto;padding:0 .08em}
+.rn.said-it i{min-width:0;margin:0;color:inherit;border-bottom:0}
+.rn.fresh i{animation:letter-in .55s var(--ease) both;animation-delay:calc(var(--i) * 70ms)}
+@keyframes letter-in{from{opacity:0;transform:translateY(-.4em)}to{opacity:1;transform:none}}
 .rn.demo{font-family:var(--world)}
 
 /* ---------- controls ---------- */
@@ -193,24 +198,27 @@ body[data-theme="night"] .note.world{border-top-color:var(--gold)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes emblem{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 
-/* ---------- the three rooms ---------- */
-.rooms{display:flex;align-items:flex-end;gap:clamp(.6rem,1.6vw,1.1rem);margin-top:1.6rem!important;max-width:34rem}
-.room{flex:0 0 auto;width:calc(var(--k) * 1%);}
-.room .box{
-  position:relative;aspect-ratio:5/3;border:1.5px solid var(--straw);overflow:hidden;
-  background:repeating-linear-gradient(-58deg,transparent 0 5px,rgba(214,201,143,.5) 5px 6.2px),
-             repeating-linear-gradient(64deg,transparent 0 7px,rgba(214,201,143,.28) 7px 8px);
-}
-.room .box::after{
-  content:"";position:absolute;inset:0;transform-origin:left;transform:scaleX(0);
-  background:linear-gradient(100deg,var(--gold-deep),var(--gold) 38%,#FBE08A 52%,var(--gold) 66%,var(--gold-deep));
-}
-.room.gold .box{border-color:var(--gold)}
-.room.gold .box::after{transform:scaleX(1)}
-.room.spinning .box::after{transition:transform 2.1s cubic-bezier(.5,0,.2,1)}
+/* ---------- the three rooms: one bale = one billion tonnes of CO2, so the count is the chart ---------- */
+.rooms{display:flex;align-items:flex-end;flex-wrap:wrap;gap:1.2rem clamp(1rem,2.4vw,1.8rem);margin-top:1.8rem!important;--bw:clamp(15px,2.2vw,24px);--bh:calc(var(--bw) * .64)}
+.room{margin:0;flex:0 0 auto}
 .room.waiting{display:none}
-.room figcaption{font-family:var(--world);font-size:.76rem;line-height:1.3;color:var(--fg-soft);margin-top:.45rem;white-space:nowrap}
+.room .walls{position:relative;width:fit-content;padding:3px 3px 0;border:2px solid var(--rule);border-bottom:0;transition:border-color 1s var(--ease)}
+.room .walls::after{content:"";position:absolute;left:-7px;right:-7px;bottom:-4px;height:4px;background:var(--straw);opacity:.85}
+.room.gold .walls{border-color:rgba(244,196,49,.5)}
+.room.gold .walls::after{background:var(--gold)}
+.stack{display:flex;flex-wrap:wrap-reverse;gap:2px;width:calc(var(--cols) * var(--bw) + (var(--cols) - 1) * 2px);padding-bottom:2px}
+.bale{position:relative;display:block;flex:none;width:var(--bw);height:var(--bh)}
+.bale::before,.bale::after{content:"";position:absolute;inset:0;background:center/100% 100% no-repeat}
+.bale::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 19'%3E%3Crect x='.6' y='.6' width='28.8' height='17.8' rx='2.2' fill='%23CDBE7E'/%3E%3Cpath d='M2.5 4.2h25M2 7.6h26M2.5 11h25M2 14.4h26' stroke='%23A3934F' stroke-width='.8' stroke-dasharray='5 1.2 8 1 3 1.5'/%3E%3Cpath d='M9.5 .8v17.4M20.5 .8v17.4' stroke='%23715F26' stroke-width='1.5'/%3E%3Crect x='.6' y='.6' width='28.8' height='17.8' rx='2.2' fill='none' stroke='%23F0E9D0' stroke-opacity='.5' stroke-width='.7'/%3E%3C/svg%3E")}
+.bale::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 19'%3E%3Cpath d='M1 18.4h28l-3.6-12H4.6z' fill='%23D9A60F'/%3E%3Cpath d='M4.6 6.4h20.8L23 1.2H7z' fill='%23FBE08A'/%3E%3Cpath d='M4.6 6.4h20.8' stroke='%23FFF3C4' stroke-width='.6'/%3E%3Cpath d='M7.5 16.5l2.4-8' stroke='%23FBE08A' stroke-width='1.1' stroke-linecap='round' opacity='.75'/%3E%3Cpath d='M1 18.4h28' stroke='%23A57C05' stroke-width='.8'/%3E%3C/svg%3E");opacity:0;transform:translateY(-4px) scale(.85)}
+.room.gold .bale::before{opacity:0}
+.room.gold .bale::after{opacity:1;transform:none}
+.room.spinning .bale::before{transition:opacity .3s var(--ease) var(--d)}
+.room.spinning .bale::after{transition:opacity .3s var(--ease) var(--d),transform .5s var(--ease) var(--d)}
+.room figcaption{font-family:var(--world);font-size:.76rem;line-height:1.3;color:var(--fg-soft);margin-top:.7rem;white-space:nowrap}
 .room figcaption b{display:block;color:var(--fg);font-weight:700;font-size:.86rem;font-variant-numeric:tabular-nums}
+.rooms-key{display:flex;align-items:center;gap:.65rem;font-family:var(--world);font-size:.8rem;line-height:1.45;color:var(--fg-soft);margin-top:1.1rem!important;max-width:30rem}
+.key-art{display:flex;gap:3px;flex:none}.rooms-key .bale{width:24px;height:15px}.rooms-key .bar::before{opacity:0}.rooms-key .bar::after{opacity:1;transform:none}
 .whir{font-style:italic;color:var(--voice);min-height:1.7em}
 .whir span{opacity:0;transition:opacity .35s}
 .whir span.on{opacity:1}
@@ -309,7 +317,7 @@ body[data-theme="night"] .note.world{border-top-color:var(--gold)}
 .sheet .note .y{color:var(--ink)}
 .sheet .note.world{border-top-color:var(--gold-deep)}
 .legend{display:grid;gap:.9rem;margin:1.3rem 0}
-.sheet .rn{color:transparent;background:var(--ink)}
+.sheet .rn i{border-bottom-color:rgba(16,23,51,.6)}
 .score-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2rem;margin:1.2rem 0 1.3rem}
 .score-grid h3{font-family:var(--world);font-size:.82rem;font-weight:700;margin-bottom:.5rem;color:rgba(16,23,51,.7)}
 .score-grid dl{margin:0;display:grid;gap:.75rem}
@@ -385,7 +393,7 @@ body[data-theme="night"] .note.world{border-top-color:var(--gold)}
 }
 
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;transition-delay:0s!important;scroll-behavior:auto!important}
 }
 @media print{
   .bar,.toast,.back,.skip{display:none!important}
