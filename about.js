@@ -112,7 +112,7 @@
   '<section><h2>Pictures and type</h2><div class="body">' +
     '<p>None of the images were computer-generated. They were drawn by hand and printed between 1823 and 1909, and they are now in the public domain. The images have been recoloured to match the two inks used on the page.</p>' +
     cite([
-      'Walter Crane, the two “Rumpelstiltskin” decorations from <em>Household Stories</em>, 1882.',
+      'Walter Crane, the three “Rumpelstiltskin” decorations from <em>Household Stories</em>, 1882, including the large letter T that begins the story.',
       'George Cruikshank, the court scene, designed in 1823 for the first English Grimm (Lesson 4.1).',
       'Otto Ubbelohde, the fire in the forest, 1909.',
       'Page 253 of the Grimms’ own copy of the 1812 first edition, Kassel.',

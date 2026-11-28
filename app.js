@@ -48,7 +48,7 @@
           return c === ' ' ? '<i class="gap"> </i>' : '<i style="--i:' + (k++) + '">' + (said ? c : 'x') + '</i>';
         }).join('');
         s.dataset.painted = String(said);
-        if (said && fresh) s.classList.add('fresh');
+        if (said && (fresh || s.dataset.fresh)) s.classList.add('fresh');
       }
       if (said) { s.classList.add('said-it'); s.removeAttribute('aria-label'); s.removeAttribute('title'); }
       else { s.classList.remove('said-it'); s.setAttribute('aria-label', 'a name, left blank'); s.setAttribute('title', 'A name, left blank until you say it'); }
@@ -73,6 +73,69 @@
     }
   }
 
+  /* the puzzle itself, shown large: on the cover unsolved, at the ending solved */
+  function puzzleEl(label) {
+    var p = el('p', 'puzzle', '<span class="puzzle-label">' + label + '</span>' + T.N.replace('class="rn"', 'class="rn big"'));
+    return p;
+  }
+
+  /* the first letter of each chapter, set large as in a printed storybook.
+     The first chapter uses Walter Crane's own initial for this tale. */
+  function dropCap(sc, steps) {
+    if (sc.cap === false) return;
+    var ps = steps.querySelectorAll('.step:first-child .tale > p:not(.primer)'), p = ps[0];
+    if (!p || !/^[A-Za-z]/.test(p.innerHTML)) return;
+    var ch = p.innerHTML.charAt(0), rest = p.innerHTML.slice(1);
+    if (sc.initial) {
+      p.innerHTML = '<span class="initial" aria-hidden="true" style="--src:url(&quot;' + sc.initial.src + '&quot;)"></span><span class="cap-hide">' + ch + '</span>' + rest;
+      p.classList.add('has-initial');
+    } else {
+      p.innerHTML = '<span class="dc" aria-hidden="true">' + ch + '</span><span class="cap-hide">' + ch + '</span>' + rest;
+    }
+  }
+
+  /* the sky over each page: a moon that fills over the three nights, a sun that climbs over the three days */
+  function skyEl(k) {
+    var NS = 'http://www.w3.org/2000/svg', s = '', i;
+    function hatch(x0, x1, y0, y1, step, clip) {
+      var o = '<g clip-path="url(#' + clip + ')" stroke="currentColor" stroke-width="1.1" opacity=".5">';
+      for (var y = y0; y <= y1; y += step) o += '<path d="M' + x0 + ' ' + y + 'H' + x1 + '"/>';
+      return o + '</g>';
+    }
+    function star(x, y, r) { return '<path d="M' + x + ' ' + (y - r) + 'Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + 'Q' + x + ' ' + y + ' ' + x + ' ' + (y + r) + 'Q' + x + ' ' + y + ' ' + (x - r) + ' ' + y + 'Q' + x + ' ' + y + ' ' + x + ' ' + (y - r) + 'Z" fill="currentColor"/>'; }
+    if (k.moon != null) {
+      var p = k.moon, r = 58, cx = 110, cy = 100, rx = (r * Math.abs(1 - 2 * p)).toFixed(1);
+      var lit = 'M' + cx + ' ' + (cy - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + cx + ' ' + (cy + r) + 'A' + rx + ' ' + r + ' 0 0 ' + (p > 0.5 ? 1 : 0) + ' ' + cx + ' ' + (cy - r) + 'Z';
+      s += '<defs><clipPath id="sk-disc"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/></clipPath></defs>';
+      s += '<g' + (k.wane ? ' transform="translate(220 0) scale(-1 1)"' : '') + '>';
+      s += hatch(cx - r, cx + r, cy - r + 5, cy + r, 7, 'sk-disc').replace('opacity=".5"', 'opacity=".22"');
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".4"/>';
+      s += '<path d="' + lit + '" fill="currentColor"/></g>';
+      [[22, 34, 7], [196, 150, 5], [40, 168, 4], [178, 22, 4], [14, 104, 3]].forEach(function (a) { s += star(a[0], a[1], a[2]); });
+    } else {
+      var h = k.sun, R = 40, sx = 110, sy = 152 - h * 62, hz = 152;
+      s += '<defs><clipPath id="sk-sky"><rect x="0" y="0" width="220" height="' + hz + '"/></clipPath><clipPath id="sk-sun"><circle cx="' + sx + '" cy="' + sy + '" r="' + R + '"/></clipPath></defs>';
+      s += '<g clip-path="url(#sk-sky)"><g stroke="currentColor" stroke-linecap="round">';
+      for (i = 0; i < 24; i++) {
+        var a = i * Math.PI / 12, r0 = R + 9, r1 = R + (i % 2 ? 22 : 40);
+        s += '<path stroke-width="' + (i % 2 ? 1.2 : 2) + '" d="M' + (sx + Math.cos(a) * r0).toFixed(1) + ' ' + (sy + Math.sin(a) * r0).toFixed(1) + 'L' + (sx + Math.cos(a) * r1).toFixed(1) + ' ' + (sy + Math.sin(a) * r1).toFixed(1) + '"/>';
+      }
+      s += '</g><circle cx="' + sx + '" cy="' + sy + '" r="' + R + '" fill="var(--sun)" stroke="currentColor" stroke-width="2"/>';
+      s += hatch(sx - R, sx + R, sy + 6, sy + R, 6, 'sk-sun') + '</g>';
+      s += '<path d="M4 ' + hz + 'H216" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+      s += '<path d="M30 ' + (hz + 8) + 'H190M64 ' + (hz + 16) + 'H156" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>';
+    }
+    var d = el('div', 'sky ' + (k.moon != null ? 'moon' : 'sun'));
+    d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<svg xmlns="' + NS + '" viewBox="0 0 220 200">' + s + '</svg>';
+    return d;
+  }
+  function shiftSky(kind) {
+    var s = document.getElementById('shift');
+    if (!s) { s = el('div'); s.id = 'shift'; s.setAttribute('aria-hidden', 'true'); document.body.appendChild(s); }
+    s.className = ''; void s.offsetWidth; s.className = kind;
+  }
+
   /* ---------- chapter rail ---------- */
   function drawRail() {
     rail.innerHTML = '';
@@ -94,8 +157,10 @@
     if (sc.id === 'named') state.named = true;
     if (sc.rail !== false) state.seen[sc.id] = 1;
     save();
+    var was = document.body.dataset.theme;
     document.body.dataset.theme = sc.theme;
     document.body.dataset.scene = sc.id;
+    if (was && was !== sc.theme && !reduce) shiftSky(sc.theme === 'day' ? 'dawn' : 'dusk');
     document.querySelector('meta[name=theme-color]').setAttribute('content', sc.theme === 'night' ? '#101733' : '#E9ECE4');
     if (!(opts && opts.silent) && location.hash !== '#' + sc.id) history.pushState(null, '', '#' + sc.id);
     stage.innerHTML = '';
@@ -104,6 +169,7 @@
     if (sc.kind === 'cover') drawCover(sc);
     else if (sc.kind === 'about') drawAbout(sc);
     else drawScene(sc);
+    var sk = T.sky[sc.id]; if (sk) stage.appendChild(skyEl(sk));
     paintNames(document);
     document.title = (sc.title ? sc.title + '. ' : '') + 'Guess My Name';
     stage.focus({ preventScroll: true });
@@ -114,6 +180,7 @@
     var left = el('div');
     left.appendChild(el('h1', null, sc.h1));
     left.appendChild(el('p', 'lede', sc.lede));
+    left.appendChild(puzzleEl(sc.puzzle));
     var a = el('div', 'actions');
     var b = el('button', 'btn', sc.begin); b.type = 'button'; b.dataset.go = sc.next; a.appendChild(b);
     var h = el('button', 'btn ghost', 'How it works'); h.type = 'button'; h.dataset.open = 'how'; a.appendChild(h);
@@ -136,12 +203,14 @@
   function drawScene(sc) {
     var w = el('div', 'scene');
     var head = el('header', 'scene-head');
+    if (sc.solved) { var pz = puzzleEl(sc.solved); pz.querySelector('.rn').dataset.fresh = '1'; head.appendChild(pz); }
     head.appendChild(el('h1', 'scene-title', sc.title));
     w.appendChild(head);
     if (sc.art) w.appendChild(inkFig(sc.art));
     var steps = el('div', 'steps'); w.appendChild(steps);
     stage.appendChild(w);
     reveal(sc, steps, 0, true);
+    dropCap(sc, steps);
     var idx = T.order.indexOf(sc.id);
     if (idx > 0) {
       var back = el('button', 'back', 'Back a page'); back.type = 'button'; back.dataset.go = T.order[idx - 1];

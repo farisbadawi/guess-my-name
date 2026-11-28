@@ -34,11 +34,13 @@ body[data-theme="night"]{
   --bg:var(--night); --fg:var(--straw-pale); --fg-soft:rgba(240,233,208,.74); --fg-faint:rgba(240,233,208,.5);
   --rule:rgba(240,233,208,.24); --art:var(--straw); --voice:var(--gold); --field:rgba(240,233,208,.07);
   --btn-bg:var(--gold); --btn-fg:var(--night); --focus:var(--gold);
+  --cap:var(--gold); --sky:var(--straw); --sun:transparent;
 }
 body[data-theme="day"]{
   --bg:var(--day); --fg:var(--ink); --fg-soft:rgba(16,23,51,.76); --fg-faint:rgba(16,23,51,.55);
   --rule:rgba(16,23,51,.22); --art:var(--ink); --voice:var(--ink); --field:rgba(16,23,51,.05);
   --btn-bg:var(--ink); --btn-fg:var(--straw-pale); --focus:var(--ink);
+  --cap:var(--ink); --sky:var(--ink); --sun:var(--gold);
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -55,6 +57,32 @@ body::before{
   content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
+/* the air of the page: a halo of moonlight at night, of sunlight by day */
+body::after{
+  content:"";position:fixed;inset:0;z-index:21;pointer-events:none;
+  background:radial-gradient(circle at calc(100% - var(--pad) - 2.2rem) 5.5rem,rgba(244,196,49,.2),transparent min(30rem,70vw));
+}
+body[data-theme="night"]::after{
+  background:radial-gradient(circle at calc(100% - var(--pad) - 2.2rem) 5.5rem,rgba(214,201,143,.13),transparent min(30rem,70vw));
+}
+body[data-scene="cover"]::after,body[data-scene="about"]::after{display:none}
+@media (min-width:78rem){
+  body::after{background:radial-gradient(circle at calc(100% - var(--pad) - 7rem) 10.5rem,rgba(244,196,49,.2),transparent 34rem)}
+  body[data-theme="night"]::after{background:radial-gradient(circle at calc(100% - var(--pad) - 7rem) 10.5rem,rgba(214,201,143,.14),transparent 34rem)}
+}
+#shift{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0}
+#shift.dawn{background:linear-gradient(to top,rgba(244,196,49,.75),rgba(251,224,138,.4) 45%,transparent 85%);animation:sky-shift 1.25s var(--ease) both}
+#shift.dusk{background:linear-gradient(to bottom,var(--night-deep),rgba(16,23,51,.6) 45%,transparent 85%);animation:sky-shift-down 1.25s var(--ease) both}
+@keyframes sky-shift{0%{opacity:0;transform:translateY(55%)}40%{opacity:1}100%{opacity:0;transform:translateY(-25%)}}
+@keyframes sky-shift-down{0%{opacity:0;transform:translateY(-55%)}40%{opacity:1}100%{opacity:0;transform:translateY(25%)}}
+
+/* the moon and the sun, cut like the old prints */
+.sky{position:absolute;z-index:-1;top:.4rem;right:var(--pad);width:4.4rem;color:var(--sky);pointer-events:none;animation:sky-in 1.4s var(--ease) .15s both}
+.sky svg{display:block;width:100%;height:auto;overflow:visible}
+.sky.moon{filter:drop-shadow(0 0 18px rgba(214,201,143,.28))}
+@keyframes sky-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (min-width:78rem){.sky{top:clamp(1.5rem,5vh,3.5rem);width:clamp(11rem,15vw,15rem)}}
+
 ::selection{background:var(--gold);color:var(--night)}
 h1,h2,h3,p,figure,ul,ol,blockquote{margin:0}
 ul,ol{padding:0;list-style:none}
@@ -105,7 +133,8 @@ body[data-scene="cover"] .chapters,body[data-scene="about"] .chapters{visibility
 .scene{max-width:calc(var(--tale-w) + var(--margin-w) + 6rem);animation:scene-in .5s var(--ease) both}
 @keyframes scene-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-.scene-head{padding:clamp(2rem,6vh,4.5rem) 0 clamp(1.5rem,4vh,2.75rem)}
+.scene-head{padding:clamp(4.6rem,9vh,4.8rem) 0 clamp(1.5rem,4vh,2.75rem)}
+@media (min-width:78rem){.scene-head{padding-top:clamp(2rem,6vh,4.5rem)}}
 .scene-title{
   font-family:var(--display);font-weight:600;font-size:clamp(3rem,7.4vw,6.25rem);line-height:.92;letter-spacing:-.005em;
   text-wrap:balance;
@@ -130,6 +159,11 @@ body[data-scene="cover"] .chapters,body[data-scene="about"] .chapters{visibility
 .tale em{font-style:italic}
 .said{font-style:italic;font-weight:500;color:var(--voice)}
 body[data-theme="day"] .said{background:linear-gradient(transparent 62%,rgba(244,196,49,.62) 62%);padding:0 .1em;margin:0 -.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* storybook initials */
+.cap-hide{font-size:0}
+.dc{float:left;font-family:var(--display);font-weight:700;font-size:5.15em;line-height:.74;padding:.07em .07em 0 0;margin-left:-.03em;color:var(--cap)}
+.initial{float:left;width:6.1em;aspect-ratio:440/445;margin:.3em 1em .2em 0;background:var(--cap);-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
+.tale p.has-initial{min-height:6.7em}
 .dead-line{animation:step-in .5s var(--ease) both}
 .primer{border-left:3px solid var(--gold);padding-left:.9rem;margin-bottom:1.4rem!important}
 mark.hl{color:inherit;background:linear-gradient(transparent 55%,rgba(244,196,49,.7) 55%);padding:0 .12em}
@@ -160,6 +194,20 @@ body[data-theme="night"] .note.world{border-top-color:var(--gold)}
 .rn.fresh i{animation:letter-in .55s var(--ease) both;animation-delay:calc(var(--i) * 70ms)}
 @keyframes letter-in{from{opacity:0;transform:translateY(-.4em)}to{opacity:1;transform:none}}
 .rn.demo{font-family:var(--world)}
+/* the same blanks, set large: the puzzle on the cover and its answer at the ending */
+.puzzle{display:flex;flex-direction:column;gap:.35rem;margin-top:1.5rem}
+.rn.big:not(.said-it) i{line-height:.5}
+.puzzle-label{font-family:var(--world);font-size:.86rem;font-weight:600;color:var(--fg-soft)}
+.rn.big{font-family:var(--tale);font-weight:600;font-size:clamp(1.5rem,3.3vw,2.5rem);line-height:1.15;text-transform:uppercase;background:none!important;padding:0!important}
+.rn.big i{min-width:.92em;margin-right:.2em;padding-bottom:.08em;border-bottom:3px solid var(--cap)}
+.rn.big i.gap{min-width:.5em;border-bottom:0}
+.rn.big.said-it i{min-width:.92em;margin-right:.2em;border-bottom:3px solid var(--gold-deep);color:var(--fg)}
+.rn.big.said-it i.gap{border-bottom:0}
+.rn.big.fresh i{animation-duration:.7s;animation-delay:calc(.5s + var(--i) * 110ms)}
+.scene-head .puzzle{margin:0 0 2.2rem}
+.cover .puzzle{animation:rise .9s var(--ease) .32s both}
+.cover>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+@media (max-width:60rem){.cover .puzzle{order:3;margin-top:2rem}.cover .byline{order:4}}
 
 /* ---------- controls ---------- */
 .actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1.5rem!important}
@@ -182,13 +230,13 @@ body[data-theme="night"] .note.world{border-top-color:var(--gold)}
   min-height:calc(100dvh - var(--bar-h));display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
   align-items:center;gap:clamp(1.5rem,5vw,5rem);padding-bottom:4rem;max-width:82rem;
 }
-.cover h1{font-family:var(--display);font-weight:700;font-size:clamp(4.4rem,11.5vw,10.5rem);line-height:.84;letter-spacing:-.012em}
-.cover .lede{font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.5;max-width:27rem;margin-top:1.9rem;color:var(--fg-soft)}
-.cover .actions{margin-top:2.1rem!important}
+.cover h1{font-family:var(--display);font-weight:700;font-size:clamp(4.4rem,min(11.5vw,16vh),10.5rem);line-height:.84;letter-spacing:-.012em}
+.cover .lede{font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.5;max-width:27rem;margin-top:1.6rem;color:var(--fg-soft)}
+.cover .actions{margin-top:1.8rem!important}
 .cover .emblem{color:var(--gold)}
 .cover .emblem .ink{background:var(--gold);aspect-ratio:1381/725}
 .cover .emblem figcaption{text-align:right;font-family:var(--world);font-size:.8rem;line-height:1.4;color:var(--fg-faint);margin-top:.9rem}
-.cover .byline{font-family:var(--world);font-size:.82rem;color:var(--fg-faint);margin-top:2.6rem;max-width:26rem;line-height:1.5}
+.cover .byline{font-family:var(--world);font-size:.82rem;color:var(--fg-faint);margin-top:1.8rem;max-width:26rem;line-height:1.5}
 .cover h1 span{display:block}
 .cover h1 span,.cover .lede,.cover .actions,.cover .byline,.cover .emblem{animation:rise .9s var(--ease) both}
 .cover h1 span:nth-child(2){animation-delay:.07s}

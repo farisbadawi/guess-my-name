@@ -15,6 +15,8 @@
     court:    { src: 'assets/img/court.webp',    ratio: '1300/1516', alt: 'An etching of the queen on her throne with her baby and laughing courtiers, while the little man bends double trying to pull his foot out of the floor.', caption: 'After George Cruikshank’s etching for the first English Grimm, 1823 (this printing 1876). The picture comes apart the way the 1857 ending says he does, and then does not.' }
   };
 
+  ART.initial = { src: 'assets/img/initial-t.webp' };
+
   var scenes = [];
 
   /* ------------------------------------------------------------------ cover */
@@ -24,12 +26,13 @@
     lede: 'This game is a condensed version of “Rumpelstiltskin” that reworks it as a climate change story. You take on the role of the miller’s daughter and try to discover the name of the little man.',
     begin: 'Begin the tale',
     byline: 'After tale no. 55 of the Brothers Grimm. A fractured fairy tale about the climate crisis, made for GMST 121.',
+    puzzle: 'His name',
     art: ART.emblem
   });
 
   /* ------------------------------------------------------------------ the boast */
   scenes.push({
-    id: 'boast', theme: 'night', title: 'Once Upon a Time', next: 'night-1',
+    id: 'boast', theme: 'night', title: 'Once Upon a Time', next: 'night-1', initial: ART.initial,
     steps: [{
       tale: [
         '<p class="aside-line primer">The story is on the left. To continue, click on the button underneath. The notes on the right compare it with the real world, with the traditional fairy tale shown as a plain line and today shown in gold.</p>',
@@ -261,7 +264,7 @@
 
   /* ------------------------------------------------------------------ named */
   scenes.push({
-    id: 'named', theme: 'day', title: '“The devil has told you that!”', next: 'cover',
+    id: 'named', theme: 'day', title: '“The devil has told you that!”', next: 'cover', solved: 'His name', cap: false,
     steps: [{
       tale: [
         '“The devil has told you that!” shrieked the little man. “The devil has told you that!”',
@@ -397,6 +400,11 @@
       { year: 1960, gt: 9.38, cols: 3, cap: '9 billion tonnes' },
       { year: 2025, gt: 39.0, cols: 8, cap: '39 billion tonnes' }
     ],
+    // the moon fills as the debt grows; the sun climbs as the days run out
+    sky: {
+      boast: { moon: 0.14 }, 'night-1': { moon: 0.32 }, 'night-2': { moon: 0.56 }, 'night-3': { moon: 1 },
+      debt: { moon: 0.6, wane: true }, 'day-1': { sun: 0.3 }, 'day-2': { sun: 0.65 }, 'day-3': { sun: 1 }, named: { sun: 1 }
+    },
     roomsKey: 'Each bale, and each bar of gold, is a billion tonnes of carbon dioxide from burning ' + N + ' in one year.',
     roomsAlt: function (n) { return 'A chart drawn as rooms stacked with straw bales, one bale for every billion tonnes of carbon dioxide. ' + ['One small room: 1900, 2 billion tonnes of carbon dioxide.', 'Two rooms: 1900, 2 billion tonnes, and 1960, 9 billion tonnes, more than four times the size.', 'Three rooms: 1900, 2 billion tonnes. 1960, 9 billion. 2025, 39 billion, far larger than the other two together.'][n - 1]; },
     judge: judge, scoreHTML: scoreHTML, shareText: shareText, about: about, N: N, ART: ART
