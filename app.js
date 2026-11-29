@@ -298,22 +298,26 @@
     var fig = el('div', 'rooms');
     var boxes = T.rooms.map(function (r, i) {
       var f = el('figure', 'room' + (i < cfg.n - 1 ? ' gold' : '') + (i > cfg.n - 1 ? ' waiting' : ''));
-      var n = Math.round(r.gt), walls = el('div', 'walls'), stack = el('div', 'stack');
-      stack.style.setProperty('--cols', r.cols);
+      var n = Math.round(r.gt), walls = el('div', 'walls'), stack = el('div', 'stack'), smoke = el('div', 'smoke');
+      f.style.setProperty('--cols', r.cols);
+      f.style.setProperty('--rows', Math.ceil(n / r.cols));
+      smoke.setAttribute('aria-hidden', 'true');
       for (var k = 0; k < n; k++) {
-        var b = el('i', 'bale');
-        b.style.setProperty('--d', Math.round(k * 1700 / n) + 'ms');
-        stack.appendChild(b);
+        var d = Math.round(k * 1700 / n) + 'ms';
+        var b = el('i', 'bale'); b.style.setProperty('--d', d); stack.appendChild(b);
+        /* one puff of smoke for every bale: the gold stays in the room, the carbon dioxide leaves it */
+        var pf = el('i', 'puff'); pf.style.setProperty('--d', d); pf.style.setProperty('--k', k); smoke.appendChild(pf);
       }
       walls.appendChild(stack);
+      f.appendChild(smoke);
       f.appendChild(walls);
-      f.appendChild(el('figcaption', null, '<b>' + r.year + '</b>' + r.cap));
+      f.appendChild(el('figcaption', null, '<b>' + r.year + '</b><span class="co2"><i class="puff-ico" aria-hidden="true"></i><span><span class="num">' + n + '</span> ' + T.roomsUnit + '</span></span>'));
       fig.appendChild(f); return f;
     });
     fig.setAttribute('role', 'img');
     fig.setAttribute('aria-label', T.roomsAlt(cfg.n));
     api.tale.appendChild(fig);
-    var key = el('p', 'rooms-key', '<span class="key-art" aria-hidden="true"><i class="bale"></i><i class="bale ingot"></i></span><span>' + T.roomsKey + '</span>');
+    var key = el('p', 'rooms-key', '<span class="key-art" aria-hidden="true"><i class="bale"></i><b>→</b><i class="bale ingot"></i><b>+</b><i class="puff-ico"></i></span><span>' + T.roomsKey + '</span>');
     api.tale.appendChild(key);
     var whir = el('p', 'whir', '<span>Whir,</span> <span>whir,</span> <span>whir.</span>');
     whir.setAttribute('aria-hidden', 'true');
@@ -321,7 +325,12 @@
     return {
       spin: function () {
         var room = boxes[cfg.n - 1], words = whir.querySelectorAll('span');
-        say('Whir, whir, whir. The straw turns to gold.');
+        say('Whir, whir, whir. The straw turns to gold, and smoke rises out of the room.');
+        var num = room.querySelector('.num'), total = +num.textContent;
+        if (!reduce) {
+          num.textContent = '0';
+          for (var k = 0; k < total; k++) (function (k) { setTimeout(function () { num.textContent = k + 1; }, Math.round(k * 1700 / total) + 700); })(k);
+        }
         room.classList.add('spinning');
         requestAnimationFrame(function () { requestAnimationFrame(function () { room.classList.add('gold'); }); });
         words.forEach(function (s, i) { setTimeout(function () { s.classList.add('on'); }, reduce ? 0 : i * 620); });

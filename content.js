@@ -405,8 +405,9 @@
       boast: { moon: 0.14 }, 'night-1': { moon: 0.32 }, 'night-2': { moon: 0.56 }, 'night-3': { moon: 1 },
       debt: { moon: 0.6, wane: true }, 'day-1': { sun: 0.3 }, 'day-2': { sun: 0.65 }, 'day-3': { sun: 1 }, named: { sun: 1 }
     },
-    roomsKey: 'Each bale, and each bar of gold, is a billion tonnes of carbon dioxide from burning ' + N + ' in one year.',
-    roomsAlt: function (n) { return 'A chart drawn as rooms stacked with straw bales, one bale for every billion tonnes of carbon dioxide. ' + ['One small room: 1900, 2 billion tonnes of carbon dioxide.', 'Two rooms: 1900, 2 billion tonnes, and 1960, 9 billion tonnes, more than four times the size.', 'Three rooms: 1900, 2 billion tonnes. 1960, 9 billion. 2025, 39 billion, far larger than the other two together.'][n - 1]; },
+    roomsUnit: 'billion tonnes of CO₂',
+    roomsKey: 'For every bale he spins into gold, a billion tonnes of carbon dioxide from burning ' + N + ' went into the air that year.',
+    roomsAlt: function (n) { return 'A chart drawn as rooms stacked with straw bales. Each bale becomes a bar of gold and a puff of smoke, and each puff is a billion tonnes of carbon dioxide. ' + ['One small room: 1900, 2 billion tonnes of carbon dioxide.', 'Two rooms: 1900, 2 billion tonnes, and 1960, 9 billion tonnes, more than four times the size.', 'Three rooms: 1900, 2 billion tonnes. 1960, 9 billion. 2025, 39 billion, far larger than the other two together.'][n - 1]; },
     judge: judge, scoreHTML: scoreHTML, shareText: shareText, about: about, N: N, ART: ART
   };
 })();
