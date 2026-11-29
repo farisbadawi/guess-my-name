@@ -396,9 +396,9 @@
       { id: 'named', label: 'The ending' }
     ],
     rooms: [
-      { year: 1900, gt: 1.97, cols: 2, cap: '2 billion tonnes' },
-      { year: 1960, gt: 9.38, cols: 3, cap: '9 billion tonnes' },
-      { year: 2025, gt: 39.0, cols: 8, cap: '39 billion tonnes' }
+      { year: 1900, gt: 1.97, cols: 2, cap: '2 billion tonnes of CO₂' },
+      { year: 1960, gt: 9.38, cols: 3, cap: '9 billion tonnes of CO₂' },
+      { year: 2025, gt: 39.0, cols: 8, cap: '39 billion tonnes of CO₂' }
     ],
     // the moon fills as the debt grows; the sun climbs as the days run out
     sky: {
