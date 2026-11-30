@@ -60,7 +60,6 @@
       ],
       widget: { type: 'rooms', n: 1 },
       notes: [
-        { k: 'tale', h: 'Unlike later editions, the original version had no spinning wheel and the straw was simply transformed into gold, the wheel was introduced later.' },
         { k: 'world', h: 'The first room is to scale as around 2 billion tonnes of carbon dioxide was emitted into the atmosphere in 1900 due to the burning of ' + N + '.' }
       ],
       act: { t: 'choose', options: [{ label: 'Give him your necklace', spin: true }] }
@@ -212,7 +211,6 @@
         ]
       }),
       notes: [
-        { k: 'tale', h: 'On the second day, the names are meant to be unusual and in German, the Grimms deliberately make them grotesque.' }
       ]
     }]
   });
@@ -226,7 +224,6 @@
       ],
       notes: [
         { k: 'tale', h: 'Margaret Hunt translated the Grimms’ poem as follows: <q>To-day I bake, to-morrow brew, the next I’ll have the young Queen’s child. Ha! glad am I that no one knew that Rumpelstiltskin I am styled.</q> I altered his two tasks, and also one rhyme and the name.' },
-        { k: 'tale', h: 'Depending on the version, the person who discovers the name is either a maid (from the Grimms’ 1810 manuscript), the king on a hunting expedition (1812) or from 1819 a messenger sent by the queen, and none of these versions tell us the name of this person.' }
       ],
       act: { t: 'go', label: 'Ask if the song is real' }
     }, {
