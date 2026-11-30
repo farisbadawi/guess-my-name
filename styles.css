@@ -246,43 +246,22 @@ body[data-theme="night"] .note.world{border-top-color:var(--gold)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes emblem{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 
-/* ---------- the three rooms: one bale = one billion tonnes of CO2, so the count is the chart ---------- */
-.rooms{display:flex;align-items:flex-end;flex-wrap:wrap;gap:1.2rem clamp(.8rem,1.2vw,1rem);margin-top:1.8rem!important;--bw:clamp(15px,2.2vw,23px);--bh:calc(var(--bw) * .64)}
-.room{margin:0;flex:0 0 auto;--rise:calc(var(--rows) * (var(--bh) + 2px) + 12px)}
-/* smoke: one puff per bale, on the same grid as the bars, so the cloud above a room is as big as the gold inside it */
-.smoke{position:relative;z-index:2;display:flex;flex-wrap:wrap-reverse;gap:2px;width:calc(var(--cols) * var(--bw) + (var(--cols) - 1) * 2px);margin:0 5px 7px;pointer-events:none}
-.puff,.puff-ico{display:block;flex:none;width:var(--bw);height:var(--bh);background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 19'%3E%3Cpath d='M8.5 17.5a5 5 0 0 1-.6-9.96A7 7 0 0 1 21.3 6.2a5.7 5.7 0 0 1 .7 11.3z' fill='%23959AB0'/%3E%3Cpath d='M9.8 9.2A5.6 5.6 0 0 1 19.6 6.9' fill='none' stroke='%23C9CCD9' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E")}
-.puff{opacity:0;transform:translateY(var(--rise)) scale(.3)}
-.room.gold .puff{opacity:1;transform:none}
-.room.spinning .puff{transition:opacity .45s var(--ease) calc(var(--d) + .14s),transform .95s cubic-bezier(.2,.7,.2,1) calc(var(--d) + .14s)}
-@media (prefers-reduced-motion:no-preference){
-  .room.gold .puff{animation:puff-drift 5.5s ease-in-out calc(var(--k) * -.61s) infinite alternate}
-}
-@keyframes puff-drift{from{translate:-1.2px .6px}to{translate:1.4px -1px}}
-.room.waiting{display:none}
-.room .walls{position:relative;width:fit-content;padding:3px 3px 0;border:2px solid var(--rule);border-bottom:0;transition:border-color 1s var(--ease)}
-.room .walls::after{content:"";position:absolute;left:-7px;right:-7px;bottom:-4px;height:4px;background:var(--straw);opacity:.85}
-.room.gold .walls{border-color:rgba(244,196,49,.5)}
-.room.gold .walls::after{background:var(--gold)}
-.stack{display:flex;flex-wrap:wrap-reverse;gap:2px;width:calc(var(--cols) * var(--bw) + (var(--cols) - 1) * 2px);padding-bottom:2px}
-.bale{position:relative;display:block;flex:none;width:var(--bw);height:var(--bh)}
-.bale::before,.bale::after{content:"";position:absolute;inset:0;background:center/100% 100% no-repeat}
-.bale::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 19'%3E%3Crect x='.6' y='.6' width='28.8' height='17.8' rx='2.2' fill='%23CDBE7E'/%3E%3Cpath d='M2.5 4.2h25M2 7.6h26M2.5 11h25M2 14.4h26' stroke='%23A3934F' stroke-width='.8' stroke-dasharray='5 1.2 8 1 3 1.5'/%3E%3Cpath d='M9.5 .8v17.4M20.5 .8v17.4' stroke='%23715F26' stroke-width='1.5'/%3E%3Crect x='.6' y='.6' width='28.8' height='17.8' rx='2.2' fill='none' stroke='%23F0E9D0' stroke-opacity='.5' stroke-width='.7'/%3E%3C/svg%3E")}
-.bale::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 19'%3E%3Cpath d='M1 18.4h28l-3.6-12H4.6z' fill='%23D9A60F'/%3E%3Cpath d='M4.6 6.4h20.8L23 1.2H7z' fill='%23FBE08A'/%3E%3Cpath d='M4.6 6.4h20.8' stroke='%23FFF3C4' stroke-width='.6'/%3E%3Cpath d='M7.5 16.5l2.4-8' stroke='%23FBE08A' stroke-width='1.1' stroke-linecap='round' opacity='.75'/%3E%3Cpath d='M1 18.4h28' stroke='%23A57C05' stroke-width='.8'/%3E%3C/svg%3E");opacity:0;transform:translateY(-4px) scale(.85)}
-.room.gold .bale::before{opacity:0}
-.room.gold .bale::after{opacity:1;transform:none}
-.room.spinning .bale::before{transition:opacity .3s var(--ease) var(--d)}
-.room.spinning .bale::after{transition:opacity .3s var(--ease) var(--d),transform .5s var(--ease) var(--d)}
-.room figcaption{font-family:var(--world);font-size:.76rem;line-height:1.3;color:var(--fg-soft);margin-top:.7rem;white-space:nowrap}
-.co2{display:flex;align-items:center;gap:.3em;opacity:0;font-variant-numeric:tabular-nums}
-.co2 .puff-ico{width:1.3em;height:.82em}
-.room.gold .co2{opacity:1}
-.room.spinning .co2{transition:opacity .5s var(--ease) .5s}
-.room figcaption b{display:block;color:var(--fg);font-weight:700;font-size:.86rem;font-variant-numeric:tabular-nums}
+/* ---------- the three rooms: one bale = one billion tonnes of CO2. The picture itself is drawn on a canvas in app.js ---------- */
+.rooms{position:relative;margin-top:1.6rem!important}
+.rooms-cv{display:block;max-width:none;margin-left:-24px;pointer-events:none}
+.rooms-caps{position:relative;margin-top:.5rem;min-height:2.2rem}
+.room-cap{position:absolute;top:0;font-family:var(--world);font-size:.76rem;line-height:1.3;color:var(--fg-soft)}
+.room-cap.waiting{display:none}
+.room-cap b{display:block;color:var(--fg);font-weight:700;font-size:.86rem;font-variant-numeric:tabular-nums}
+.co2{display:block;opacity:0;font-variant-numeric:tabular-nums;transition:opacity .7s var(--ease) 1s}
+.room-cap.gold .co2{opacity:1}
 .rooms-key{display:flex;align-items:center;gap:.65rem;font-family:var(--world);font-size:.8rem;line-height:1.45;color:var(--fg-soft);margin-top:1.1rem!important;max-width:30rem}
-.key-art{display:flex;align-items:center;gap:4px;flex:none}.key-art b{font-weight:400;font-size:.8rem;color:var(--fg-faint)}.rooms-key .bale,.rooms-key .puff-ico{width:24px;height:15px}.rooms-key .ingot::before{opacity:0}.rooms-key .ingot::after{opacity:1;transform:none}
+.key-art{display:flex;align-items:center;gap:1px;flex:none}.key-art b{font-weight:400;font-size:.8rem;color:var(--fg-faint)}.key-art canvas{display:block;width:38px;height:27px}
 .whir{font-style:italic;color:var(--voice);min-height:1.7em}
 .whir span{opacity:0;transition:opacity .35s}
+.whir .wheel{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-right:.5em;opacity:0;transition:opacity .4s}
+.whir.on .wheel{opacity:1;animation:wheel var(--spin,3s) cubic-bezier(.3,0,.2,1) both}
+@keyframes wheel{to{transform:rotate(1800deg)}}
 .whir span.on{opacity:1}
 
 /* ---------- names ---------- */

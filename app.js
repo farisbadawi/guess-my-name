@@ -292,49 +292,385 @@
   var W = {};
   var lastSpin = null;
 
-  /* three rooms of straw, drawn to scale: area = what was burned that year */
-  /* one bale = one billion tonnes of CO2; bales stack from the floor up, so the count is the chart */
-  W.rooms = function (cfg, api) {
-    var fig = el('div', 'rooms');
-    var boxes = T.rooms.map(function (r, i) {
-      var f = el('figure', 'room' + (i < cfg.n - 1 ? ' gold' : '') + (i > cfg.n - 1 ? ' waiting' : ''));
-      var n = Math.round(r.gt), walls = el('div', 'walls'), stack = el('div', 'stack'), smoke = el('div', 'smoke');
-      f.style.setProperty('--cols', r.cols);
-      f.style.setProperty('--rows', Math.ceil(n / r.cols));
-      smoke.setAttribute('aria-hidden', 'true');
-      for (var k = 0; k < n; k++) {
-        var d = Math.round(k * 1700 / n) + 'ms';
-        var b = el('i', 'bale'); b.style.setProperty('--d', d); stack.appendChild(b);
-        /* one puff of smoke for every bale: the gold stays in the room, the carbon dioxide leaves it */
-        var pf = el('i', 'puff'); pf.style.setProperty('--d', d); pf.style.setProperty('--k', k); smoke.appendChild(pf);
-      }
-      walls.appendChild(stack);
-      f.appendChild(smoke);
-      f.appendChild(walls);
-      f.appendChild(el('figcaption', null, '<b>' + r.year + '</b><span class="co2"><i class="puff-ico" aria-hidden="true"></i><span><span class="num">' + n + '</span> ' + T.roomsUnit + '</span></span>'));
-      fig.appendChild(f); return f;
+  /* ---------- the three rooms ---------- */
+  /* One bale is one billion tonnes of CO2 and the three rooms are drawn to the same scale, so the count is the chart.
+     The whole picture is one canvas: stone rooms, straw that burns into bars of gold,
+     and smoke that leaves by the chimney and stays in the sky over the room it came from. */
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function sheet(w, h, s) { var c = document.createElement('canvas'); c.width = Math.ceil(w * s); c.height = Math.ceil(h * s); var g = c.getContext('2d'); g.scale(s, s); return { c: c, g: g }; }
+  function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function sm(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+  var SM = 4;   // room around a sprite for the stalks that stick out
+
+  /* a bale of straw: a few hundred fine stalks, two bands of twine, loose ends */
+  function strawSprite(bw, bh, s, seed) {
+    var o = sheet(bw + SM * 2, bh + SM * 2, s), g = o.g, R = rng(seed), i, x, y, len, tilt;
+    var cols = ['#F4EAB6', '#E8DB98', '#D9C97C', '#C4B163', '#A8954A', '#8A7734', '#6F5E27'];
+    g.translate(SM, SM); g.lineCap = 'round';
+    var gr = g.createLinearGradient(0, 0, 0, bh); gr.addColorStop(0, '#CDBB70'); gr.addColorStop(1, '#94813C');
+    rrect(g, 0, 0, bw, bh, bh * .14); g.fillStyle = gr; g.fill();
+    g.save(); rrect(g, 0, 0, bw, bh, bh * .14); g.clip();
+    for (i = 0; i < 170; i++) {
+      y = R() * bh; x = R() * (bw + 6) - 6; len = 3 + R() * bw * .5; tilt = (R() - .5) * 2.6;
+      g.strokeStyle = cols[(R() * 7) | 0]; g.globalAlpha = .5 + R() * .5; g.lineWidth = .35 + R() * .55;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + len, y + tilt); g.stroke();
+    }
+    g.globalAlpha = 1;
+    gr = g.createLinearGradient(0, 0, 0, bh); gr.addColorStop(0, 'rgba(255,248,205,.3)'); gr.addColorStop(.3, 'rgba(255,248,205,0)'); gr.addColorStop(.62, 'rgba(50,36,6,0)'); gr.addColorStop(1, 'rgba(50,36,6,.5)');
+    g.fillStyle = gr; g.fillRect(0, 0, bw, bh);
+    [.3, .7].forEach(function (f) {
+      var tx = bw * f + (R() - .5) * 1.4, bow = (R() - .5) * 1.6;
+      gr = g.createLinearGradient(tx - 3.5, 0, tx + 3.5, 0); gr.addColorStop(0, 'rgba(50,36,6,0)'); gr.addColorStop(.5, 'rgba(50,36,6,.42)'); gr.addColorStop(1, 'rgba(50,36,6,0)');
+      g.fillStyle = gr; g.fillRect(tx - 3.5, 0, 7, bh);
+      g.strokeStyle = '#4E3D15'; g.lineWidth = 1.25; g.beginPath(); g.moveTo(tx, -1); g.quadraticCurveTo(tx + bow, bh / 2, tx, bh + 1); g.stroke();
+      g.strokeStyle = 'rgba(214,190,120,.55)'; g.lineWidth = .4; g.beginPath(); g.moveTo(tx - .5, -1); g.quadraticCurveTo(tx + bow - .5, bh / 2, tx - .5, bh + 1); g.stroke();
     });
-    fig.setAttribute('role', 'img');
-    fig.setAttribute('aria-label', T.roomsAlt(cfg.n));
+    g.restore();
+    rrect(g, 0, 0, bw, bh, bh * .14); g.strokeStyle = 'rgba(46,34,6,.55)'; g.lineWidth = .6; g.stroke();
+    for (i = 0; i < 11; i++) {
+      var side = R(); x = R() * bw; g.strokeStyle = cols[(R() * 4) | 0]; g.lineWidth = .45; g.globalAlpha = .75; g.beginPath();
+      if (side < .62) { g.moveTo(x, 1.5); g.lineTo(x + (R() - .5) * 7, -1 - R() * 2.6); }
+      else if (side < .81) { y = R() * bh; g.moveTo(1, y); g.lineTo(-1 - R() * 2.6, y + (R() - .6) * 4); }
+      else { y = R() * bh; g.moveTo(bw - 1, y); g.lineTo(bw + 1 + R() * 2.6, y + (R() - .6) * 4); }
+      g.stroke();
+    }
+    return o.c;
+  }
+
+  /* a bar of gold seen slightly from above */
+  function goldSprite(bw, bh, s) {
+    var o = sheet(bw + SM * 2, bh + SM * 2, s), g = o.g, ins = bw * .13, th = bh * .36, lip = bw * .06, gr;
+    g.translate(SM, SM);
+    g.beginPath(); g.moveTo(.4, bh); g.lineTo(bw - .4, bh); g.lineTo(bw - ins, th); g.lineTo(ins, th); g.closePath();
+    gr = g.createLinearGradient(0, th, 0, bh); gr.addColorStop(0, '#F2BE2C'); gr.addColorStop(.55, '#D9A211'); gr.addColorStop(1, '#A87807');
+    g.fillStyle = gr; g.fill();
+    g.save(); g.clip();
+    gr = g.createLinearGradient(0, 0, bw, 0); gr.addColorStop(0, 'rgba(255,246,200,.42)'); gr.addColorStop(.22, 'rgba(255,246,200,0)'); gr.addColorStop(.7, 'rgba(90,52,0,0)'); gr.addColorStop(1, 'rgba(90,52,0,.42)');
+    g.fillStyle = gr; g.fillRect(0, 0, bw, bh);
+    g.strokeStyle = 'rgba(255,248,214,.62)'; g.lineWidth = bw * .045; g.lineCap = 'round'; g.beginPath(); g.moveTo(bw * .27, bh * .9); g.lineTo(bw * .34, th + 1.5); g.stroke();
+    g.restore();
+    g.beginPath(); g.moveTo(ins, th); g.lineTo(bw - ins, th); g.lineTo(bw - ins - lip, .8); g.lineTo(ins + lip, .8); g.closePath();
+    gr = g.createLinearGradient(0, 0, bw, th); gr.addColorStop(0, '#FFF6CF'); gr.addColorStop(.5, '#FBE08A'); gr.addColorStop(1, '#EEC548');
+    g.fillStyle = gr; g.fill();
+    g.strokeStyle = '#FFFBE6'; g.lineWidth = .7; g.beginPath(); g.moveTo(ins, th); g.lineTo(bw - ins, th); g.stroke();
+    g.strokeStyle = 'rgba(98,66,0,.8)'; g.lineWidth = .7; g.beginPath(); g.moveTo(.4, bh - .3); g.lineTo(bw - .4, bh - .3); g.stroke();
+    return o.c;
+  }
+
+  /* soft, lumpy puffs of smoke, and a flame */
+  function puffSprite(rgb) {
+    var o = sheet(96, 96, 1), g = o.g, i;
+    for (i = 0; i < 7; i++) {
+      var a = i * .9, d = i ? 15 : 0, x = 48 + Math.cos(a) * d, y = 48 + Math.sin(a) * d, r = i ? 19 + (i % 3) * 5 : 33;
+      var gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, 'rgba(' + rgb + ',.58)'); gr.addColorStop(.58, 'rgba(' + rgb + ',.27)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    }
+    return o.c;
+  }
+  function glowSprite(stops) {
+    var o = sheet(64, 64, 1), g = o.g, gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    stops.forEach(function (s) { gr.addColorStop(s[0], s[1]); });
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return o.c;
+  }
+  var ART = null;
+  function art() {
+    return ART || (ART = {
+      cool: puffSprite('168,172,198'), warm: puffSprite('238,184,108'),
+      fire: glowSprite([[0, 'rgba(255,240,186,1)'], [.3, 'rgba(255,164,50,.62)'], [1, 'rgba(255,84,10,0)']]),
+      glow: glowSprite([[0, 'rgba(255,200,84,1)'], [.45, 'rgba(255,186,60,.38)'], [1, 'rgba(255,170,40,0)']])
+    });
+  }
+
+  W.rooms = function (cfg, api) {
+    var fig = el('div', 'rooms'), cv = el('canvas', 'rooms-cv'), g = cv.getContext('2d'), caps = el('div', 'rooms-caps');
+    var PX = 24, PER = 8, LEAD = 520, BURN = 600, dpr = Math.min(window.devicePixelRatio || 1, 2), A = art(), L = null, spr = null, shell = null;
+    fig.setAttribute('role', 'img'); fig.setAttribute('aria-label', T.roomsAlt(cfg.n));
+    cv.setAttribute('aria-hidden', 'true');
+    fig.appendChild(cv); fig.appendChild(caps);
+
+    var rooms = T.rooms.map(function (r, i) {
+      var n = Math.round(r.gt), R = rng(900 + i * 131), k, j;
+      var cap = el('div', 'room-cap' + (i > cfg.n - 1 ? ' waiting' : '') + (i < cfg.n - 1 ? ' gold' : ''), '<b>' + r.year + '</b><span class="co2"><span class="num">' + n + '</span> ' + T.roomsUnit.replace(' CO', '\u00a0CO') + '</span>');
+      caps.appendChild(cap);
+      var o = { i: i, n: n, cols: r.cols, rows: Math.ceil(n / r.cols), vis: i <= cfg.n - 1, gold: i < cfg.n - 1, t0: null, span: 0, cap: cap, num: cap.querySelector('.num'), bales: [], parts: [], floor: [] };
+      for (k = 0; k < n; k++) o.bales.push({ col: k % r.cols, row: (k / r.cols) | 0, v: (R() * 4) | 0, dx: (R() - .5) * 1.1, rot: (R() - .5) * .045, ph: R() * 6.283, em: [R(), R(), R(), R(), R(), R(), R(), R(), R(), R(), R(), R()], rank: 0 });
+      /* the fire starts in the bottom left corner and climbs */
+      o.bales.map(function (b, k) { return { k: k, d: b.col + b.row * 1.35 + R() * .9 }; }).sort(function (a, b) { return a.d - b.d; }).forEach(function (e, idx) { o.bales[e.k].rank = idx; });
+      /* PER particles of smoke for every bale, so the cloud is as big as the stack under it */
+      for (k = 0; k < n; k++) for (j = 0; j < PER; j++) o.parts.push({ k: k, ox: (R() - .5) * 1.05, oy: (R() - .5) * 1.15, r: .3 + R() * .36, a: .6 + R() * .4, ph: R() * 6.283, rot: R() * 6.283, wob: (R() - .5) * 2, lag: j / PER * BURN + R() * 180, dur: 1900 + R() * 1100 });
+      for (k = 0; k < 5 + r.cols * 2; k++) o.floor.push([R(), R(), R(), R()]);
+      return o;
+    });
+    var SR = rng(4242), stars = [], si;
+    for (si = 0; si < 78; si++) stars.push({ x: SR(), y: SR(), r: .45 + SR() * SR() * 1.1, b: SR(), ph: SR() * 6.283, sp: 700 + SR() * 1500 });
+
+    function line(c, x1, y1, x2, y2) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
+    /* a wall or a roof slab laid in blocks */
+    function stone(c, x, y, w, h, R) {
+      var tones = ['#3A416B', '#434A76', '#343B63', '#3E4570', '#474E7A'], along = w >= h, len = along ? w : h, t = along ? h : w, p = 0, b;
+      while (p < len - .5) {
+        b = Math.min(len - p, t * (1.25 + R() * .9)); if (len - p - b < t * .6) b = len - p;
+        c.fillStyle = tones[(R() * 5) | 0];
+        if (along) c.fillRect(x + p, y, b, h); else c.fillRect(x, y + p, w, b);
+        c.fillStyle = 'rgba(8,11,30,.7)';
+        if (p > 0) { if (along) c.fillRect(x + p - .5, y, 1, h); else c.fillRect(x, y + p - .5, w, 1); }
+        p += b;
+      }
+      c.fillStyle = 'rgba(240,233,208,.13)'; c.fillRect(x, y, w, 1);
+      c.fillStyle = 'rgba(8,11,30,.35)'; c.fillRect(x, y + h - 1, w, 1);
+    }
+    function shellRoom(c, o) {
+      var t = L.t, x = o.x, F = L.F, ew = o.ew, R = rng(77 + o.i * 19), y, xx, row = 0, cw = L.cw, cx = Math.round(o.cx);
+      c.fillStyle = '#080C20'; c.fillRect(o.ix, o.iy, o.iw, o.ih);
+      c.strokeStyle = 'rgba(240,233,208,.05)'; c.lineWidth = 1;
+      for (y = F - 10; y > o.iy + 2; y -= 10, row++) {
+        line(c, o.ix, y + .5, o.ix + o.iw, y + .5);
+        for (xx = o.ix + (row % 2 ? 9 : 19); xx < o.ix + o.iw - 2; xx += 20) line(c, xx + .5, y, xx + .5, y + 10);
+      }
+      var sh = c.createLinearGradient(0, o.iy, 0, o.iy + 12); sh.addColorStop(0, 'rgba(0,0,0,.5)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = sh; c.fillRect(o.ix, o.iy, o.iw, 12);
+      stone(c, x, o.top, t, F - o.top, R); stone(c, x + ew - t, o.top, t, F - o.top, R); stone(c, x, o.top, ew, t, R);
+      /* battlements */
+      var mw = Math.round(t * 1.45), m = Math.max(2, Math.floor((ew + mw) / (mw * 2.1))), stp = (ew - mw) / (m - 1), q;
+      for (q = 0; q < m; q++) { xx = Math.round(x + q * stp); if (xx + mw > cx - cw / 2 - 2 && xx < cx + cw / 2 + 2) continue; stone(c, xx, o.top - L.ch, mw, L.ch, R); }
+      /* chimney, and the flue through the roof under it */
+      stone(c, cx - cw / 2, o.top - L.chim, cw, L.chim, R);
+      c.fillStyle = '#4B527E'; c.fillRect(cx - cw / 2 - 1.5, o.top - L.chim - 2, cw + 3, 3);
+      c.fillStyle = 'rgba(240,233,208,.18)'; c.fillRect(cx - cw / 2 - 1.5, o.top - L.chim - 2, cw + 3, 1);
+      c.fillStyle = '#04060F'; c.fillRect(cx - cw / 2 + 2.5, o.top - L.chim - 2, cw - 5, 2); c.fillRect(cx - cw / 2 + 2.5, o.top, cw - 5, t);
+      /* floor */
+      c.fillStyle = '#4B527E'; c.fillRect(x - 5, F, ew + 10, 4);
+      c.fillStyle = 'rgba(240,233,208,.2)'; c.fillRect(x - 5, F, ew + 10, 1);
+    }
+
+    function layout() {
+      var Wd = fig.clientWidth; if (!Wd) return;
+      var t = Wd > 440 ? 6 : 5, gap = Math.max(12, Math.round(Wd * .04));
+      var u = Math.max(13, Math.min(32, Math.floor((Wd - 28 - 6 * t - 2 * gap) / 13)));
+      var v = Math.round(u * .66), big = rooms[rooms.length - 1], x = 8;
+      L = { W: Wd, u: u, v: v, bw: u - 2, bh: v - 2, t: t, hv: Math.round(u * .5), ch: Math.round(t * 1.1), chim: Math.round(u * .56), cgap: Math.round(u * .5), cw: Math.max(9, Math.round(u * .5)) };
+      L.F = 20 + big.rows * v * 2 + L.hv + t + L.chim + L.cgap + 6;
+      L.H = L.F + 14;
+      rooms.forEach(function (o) {
+        o.x = x; o.iw = o.cols * u + 2; o.ew = o.iw + 2 * t; o.ix = x + t; o.ih = o.rows * v + L.hv; o.iy = L.F - o.ih; o.top = o.iy - t; o.cx = x + o.ew / 2;
+        o.bx = o.ix + 2; o.cb = o.top - L.chim - L.cgap; o.cl = o.cx - o.cols * u / 2;
+        x += o.ew + gap;
+      });
+      cv.style.width = (Wd + PX * 2) + 'px'; cv.style.height = L.H + 'px';
+      cv.width = Math.round((Wd + PX * 2) * dpr); cv.height = Math.round(L.H * dpr);
+      spr = { straw: [0, 1, 2, 3].map(function (q) { return strawSprite(L.bw, L.bh, dpr, 31 + q * 7); }), gold: goldSprite(L.bw, L.bh, dpr) };
+      shell = sheet(Wd + PX * 2, L.H, dpr);
+      var c = shell.g, GR = rng(5), gx, gd = c.createLinearGradient(0, 0, Wd + PX * 2, 0);
+      gd.addColorStop(0, 'rgba(240,233,208,0)'); gd.addColorStop(.08, 'rgba(240,233,208,.2)'); gd.addColorStop(.92, 'rgba(240,233,208,.2)'); gd.addColorStop(1, 'rgba(240,233,208,0)');
+      c.fillStyle = gd; c.fillRect(0, L.F + 4, Wd + PX * 2, 1);
+      c.translate(PX, 0);
+      c.strokeStyle = 'rgba(240,233,208,.2)'; c.lineWidth = .8; c.lineCap = 'round';
+      for (gx = 10; gx < Wd - 6; gx += 9 + GR() * 26) { line(c, gx, L.F + 4, gx - 2, L.F + 1 - GR() * 2.5); line(c, gx + 1.5, L.F + 4, gx + 2.5, L.F + .5 - GR() * 3); line(c, gx + 3, L.F + 4, gx + 5.5, L.F + 1.5); }
+      rooms.forEach(function (o) { if (o.vis) shellRoom(c, o); });
+      /* captions sit under their rooms and wrap before the next one */
+      var vis = rooms.filter(function (o) { return o.vis; }), hh = 0;
+      vis.forEach(function (o, q) { o.cap.style.left = o.x + 'px'; o.cap.style.width = (vis[q + 1] ? vis[q + 1].x - o.x - 8 : Wd - o.x) + 'px'; });
+      vis.forEach(function (o) { hh = Math.max(hh, o.cap.offsetHeight); });
+      caps.style.height = hh + 'px';
+    }
+
+    function baleXY(o, b) { return [o.bx + b.col * L.u, L.F - (b.row + 1) * L.v + 2]; }
+    function start(o, b) { return LEAD + b.rank * o.span / o.n; }
+
+    function draw(T) {
+      var Wd = L.W, u = L.u, v = L.v, bw = L.bw, bh = L.bh, sw = bw + SM * 2, shh = bh + SM * 2, taken = 0;
+      g.setTransform(dpr, 0, 0, dpr, PX * dpr, 0); g.clearRect(-PX, 0, Wd + PX * 2, L.H);
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+
+      /* where every room is in its story */
+      rooms.forEach(function (o) {
+        o.el = o.t0 == null ? null : T - o.t0; o.lit = 0;
+        if (!o.vis) return;
+        o.bales.forEach(function (b) { b.p = o.el == null ? (o.gold ? 1 : 0) : Math.max(0, Math.min(1, (o.el - start(o, b)) / BURN)); o.lit += b.p / o.n; });
+        taken += o.lit * o.n;
+      });
+      taken = Math.min(1, taken / 50);
+
+      /* stars: the smoke is drawn over them later, and the rest dim as the sky fills */
+      g.fillStyle = '#F0E9D0';
+      stars.forEach(function (s) {
+        var x = s.x * (Wd + PX * 2) - PX, y = 6 + s.y * (L.F - 26), hid = false;
+        rooms.forEach(function (o) { if (o.vis && x > o.x - 5 && x < o.x + o.ew + 5 && y > o.top - L.chim - 8) hid = true; });
+        if (hid) return;
+        var a = (.3 + .6 * s.b) * (1 - .6 * taken) * (reduce ? .85 : .68 + .32 * Math.sin(T / s.sp + s.ph)) * sm(-PX, 14, x) * sm(Wd + PX, Wd - 14, x);
+        g.globalAlpha = a; g.beginPath(); g.arc(x, y, s.r, 0, 7); g.fill();
+        if (s.r > 1.15) { g.globalAlpha = a * .5; g.fillRect(x - s.r * 3, y - .3, s.r * 6, .6); g.fillRect(x - .3, y - s.r * 3, .6, s.r * 6); }
+      });
+      g.globalAlpha = 1;
+      g.drawImage(shell.c, -PX, 0, Wd + PX * 2, L.H);
+
+      rooms.forEach(function (o) {
+        if (!o.vis) return;
+        var lit = o.lit, mx = o.ix + o.iw / 2, rad = Math.max(o.iw, o.ih) * 1.1, gr;
+        /* gold light on the back wall and the floor */
+        if (lit > 0) {
+          gr = g.createRadialGradient(mx, L.F, 0, mx, L.F, rad); gr.addColorStop(0, 'rgba(255,196,70,' + (.42 * lit) + ')'); gr.addColorStop(1, 'rgba(255,196,70,0)');
+          g.fillStyle = gr; g.fillRect(o.ix, o.iy, o.iw, o.ih);
+          g.fillStyle = 'rgba(244,196,49,' + (.95 * lit) + ')'; g.fillRect(o.x - 5, L.F, o.ew + 10, 4);
+          g.fillStyle = 'rgba(255,244,196,' + (.7 * lit) + ')'; g.fillRect(o.x - 5, L.F, o.ew + 10, 1);
+          g.strokeStyle = 'rgba(255,208,96,' + (.5 * lit) + ')'; g.lineWidth = 1; g.strokeRect(o.ix + .5, o.iy + .5, o.iw - 1, o.ih - .5);
+        }
+        /* loose straw on the floor, gone once the room has burned */
+        if (lit < 1) {
+          g.globalAlpha = 1 - lit; g.lineWidth = .7; g.lineCap = 'round';
+          o.floor.forEach(function (f) {
+            var fx = o.x - 4 + f[0] * (o.ew + 8), fl = 4 + f[1] * 7;
+            g.strokeStyle = f[2] > .5 ? '#D9C97C' : '#A8954A'; line(g, fx, L.F - .5 - f[3] * 1.2, fx + fl, L.F - .5 - f[2] * 2.4);
+          });
+          g.globalAlpha = 1;
+        }
+        /* the bales: straw, then a line of fire crossing each one, then gold */
+        o.bales.forEach(function (b) {
+          var xy = baleXY(o, b), x = xy[0], y = xy[1], p = b.p, s, pts, f;
+          if (p <= 0) {
+            g.save(); g.translate(x + bw / 2 + b.dx, y + bh / 2); g.rotate(b.rot); g.drawImage(spr.straw[b.v], -sw / 2, -shh / 2, sw, shh); g.restore();
+          } else if (p >= 1) {
+            g.drawImage(spr.gold, x - SM, y - SM, sw, shh);
+          } else {
+            f = p * (bw + 8) - 4; pts = [];
+            for (s = 0; s <= 4; s++) pts.push([x + f + Math.sin(b.ph + s * 1.9) * 1.5 + Math.sin(b.ph * 3 + s * .8 + T / 80) * .8, y - SM + s * shh / 4]);
+            g.save(); g.beginPath(); g.moveTo(x - SM, y - SM); pts.forEach(function (q) { g.lineTo(q[0], q[1]); }); g.lineTo(x - SM, y + bh + SM); g.closePath(); g.clip();
+            g.drawImage(spr.gold, x - SM, y - SM, sw, shh); g.restore();
+            g.save(); g.beginPath(); g.moveTo(x + bw + SM, y - SM); pts.forEach(function (q) { g.lineTo(q[0], q[1]); }); g.lineTo(x + bw + SM, y + bh + SM); g.closePath(); g.clip();
+            g.translate(x + bw / 2 + b.dx, y + bh / 2); g.rotate(b.rot); g.drawImage(spr.straw[b.v], -sw / 2, -shh / 2, sw, shh);
+            g.rotate(-b.rot); g.translate(-(x + bw / 2 + b.dx), -(y + bh / 2));
+            g.strokeStyle = 'rgba(24,12,0,.62)'; g.lineWidth = 5; g.lineJoin = 'round'; g.beginPath(); pts.forEach(function (q, k) { if (k) g.lineTo(q[0] + 2, q[1]); else g.moveTo(q[0] + 2, q[1]); }); g.stroke();
+            g.restore();
+          }
+        });
+        /* fire, drawn as light */
+        g.globalCompositeOperation = 'lighter';
+        o.bales.forEach(function (b) {
+          var xy = baleXY(o, b), x = xy[0], y = xy[1], p = b.p, since, k, fx, s;
+          if (p > 0 && p < 1) {
+            fx = x + p * (bw + 8) - 4; s = bh * (2.5 + .5 * Math.sin(T / 47 + b.ph));
+            g.lineJoin = 'round'; g.lineCap = 'round';
+            [[4.5, 'rgba(255,104,20,.38)'], [2, 'rgba(255,160,48,.6)'], [.7, 'rgba(255,226,150,.7)']].forEach(function (w) {
+              g.strokeStyle = w[1]; g.lineWidth = w[0]; g.beginPath();
+              for (k = 0; k <= 4; k++) { var px = fx + Math.sin(b.ph + k * 1.9) * 1.5 + Math.sin(b.ph * 3 + k * .8 + T / 80) * .8, py = y + k * bh / 4; if (k) g.lineTo(px, py); else g.moveTo(px, py); }
+              g.stroke();
+            });
+            g.globalAlpha = .8; g.drawImage(A.fire, fx - s / 2, y + bh / 2 - s / 2, s, s);
+            for (k = 0; k < 2; k++) { s = bh * (1.1 + .5 * Math.abs(Math.sin(T / (60 + k * 23) + b.ph + k))); g.globalAlpha = .55; g.drawImage(A.fire, fx - s / 2 + Math.sin(T / 70 + b.ph + k * 2) * 2.5, y - s * .55 - k * 2, s, s * 1.25); }
+            g.globalAlpha = 1;
+          }
+          /* fresh gold is still hot */
+          if (p >= 1 && o.el != null) {
+            since = o.el - start(o, b) - BURN;
+            if (since < 650) { s = bw * 1.7; g.globalAlpha = .5 * (1 - since / 650); g.drawImage(A.fire, x + bw / 2 - s / 2, y + bh / 2 - s / 2, s, s); g.globalAlpha = 1; }
+          }
+          /* embers */
+          if (o.el != null && !reduce) for (k = 0; k < 4; k++) {
+            var age = o.el - start(o, b) - k * BURN / 4 - b.em[k] * 90, life = 650 + b.em[k + 4] * 850;
+            if (age > 0 && age < life) {
+              var q = age / life, ex = x + (k + .5) / 4 * bw + (b.em[k + 8] - .5) * 26 * q + Math.sin(age / 130 + b.ph + k) * 2.4, ey = y + bh * .3 - age * (.045 + b.em[k] * .06) - q * q * 10;
+              g.globalAlpha = (1 - q) * (.65 + .35 * Math.sin(age / 38 + k)); g.fillStyle = k % 2 ? '#FFD27A' : '#FF9A3C';
+              g.beginPath(); g.arc(ex, ey, .8 + b.em[k + 4] * .8, 0, 7); g.fill();
+            }
+          }
+          g.globalAlpha = 1;
+        });
+        /* the room glows from outside once there is gold in it */
+        if (lit > 0) {
+          var gw = o.ew * 1.34, gh = Math.max(o.ih * 2.1, 64); g.globalAlpha = .22 * lit * (reduce ? 1 : .93 + .07 * Math.sin(T / 900 + o.i));
+          g.save(); g.beginPath(); g.rect(-PX, 0, Wd + PX * 2, L.F + 4); g.clip();
+          g.drawImage(A.glow, mx - gw / 2, L.F - o.ih / 2 - gh / 2, gw, gh); g.restore(); g.globalAlpha = 1;
+        }
+        g.globalCompositeOperation = 'source-over';
+        /* light running across the bars, and one glint at a time */
+        if (lit >= 1 && !reduce) {
+          var ph = o.el != null && o.el < o.total + 1600 ? (o.el - o.total - 150) / 1100 : ((T / 1000 + o.i * 2.3) % 7.5) / 1.2;
+          if (ph > 0 && ph < 1) {
+            var bx0 = o.ix - 40 + (o.iw + 80) * ph; g.save(); g.beginPath(); g.rect(o.ix, o.iy, o.iw, o.ih); g.clip();
+            g.globalCompositeOperation = 'overlay'; gr = g.createLinearGradient(bx0 - 26, 0, bx0 + 26, 0);
+            gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+            g.fillStyle = gr; g.transform(1, 0, -.45, 1, .45 * (L.F - o.ih / 2), 0); g.fillRect(bx0 - 26, o.iy - 4, 52, o.ih + 8); g.restore();
+          }
+          var slot = Math.floor(T / 820 + o.i * 3.7), gq = (T / 820 + o.i * 3.7) % 1, gb = o.bales[(slot * 7919 + o.i * 13) % o.n], gxy = baleXY(o, gb), ga = Math.sin(gq * Math.PI), gs = 4.5 * ga + 1;
+          g.globalCompositeOperation = 'lighter'; g.globalAlpha = ga * .95; g.fillStyle = '#FFF8DC';
+          var sx = gxy[0] + bw * (.2 + ((slot * 31) % 60) / 100), sy = gxy[1] + bh * .34;
+          g.fillRect(sx - gs, sy - .35, gs * 2, .7); g.fillRect(sx - .35, sy - gs, .7, gs * 2); g.beginPath(); g.arc(sx, sy, 1, 0, 7); g.fill();
+          g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+        }
+      });
+
+      /* smoke: out of the burning bale, up the chimney, into its place in the cloud */
+      rooms.forEach(function (o) {
+        if (!o.vis || (o.el == null && !o.gold)) return;
+        var lit = o.lit, fy = o.top - L.chim * .5, k, q;
+        o.parts.forEach(function (p) {
+          var b = o.bales[p.k]; q = 1;
+          if (o.el != null) { q = (o.el - start(o, b) - p.lag) / p.dur; if (q <= 0) return; if (q > 1) q = 1; }
+          var a = sm(0, .4, q), c = sm(.34, 1, q), idle = reduce ? 0 : c;
+          var sx = o.bx + b.col * u + bw * (.15 + .7 * p.lag / (BURN + 180)), sy = L.F - (b.row + 1) * v + 2 + bh * .3;
+          var hx = o.cl + b.col * u + u / 2 + p.ox * bw, hy = o.cb - b.row * v - v / 2 + p.oy * bh;
+          hx = o.cx + (hx - o.cx) * (1 - .1 * b.row / o.rows);
+          var x = sx + (o.cx + p.wob * L.cw * .16 - sx) * a, y = sy + (fy - sy) * a;
+          x += (hx - x) * c; y += (hy - y) * c;
+          x += Math.sin(p.ph + q * 7) * p.wob * u * .5 * c * (1 - c) * 2.2 + idle * Math.sin(T / 2600 + p.ph) * 1.6;
+          y += idle * Math.cos(T / 3300 + p.ph * 1.7) * 1.2;
+          var R = u * p.r * (.3 + .16 * a + .84 * c), al = p.a * Math.min(1, q / .08) * (.4 + .16 * c);
+          var wm = Math.max(.82 * (1 - sm(.2, .6, q)), lit * c * Math.max(0, .62 - (b.row + .5 + p.oy) / o.rows * 1.15));
+          g.save(); g.translate(x, y); g.rotate(p.rot + (reduce ? 0 : T / 11000 * (p.wob > 0 ? 1 : -1)));
+          g.globalAlpha = al * (1 - wm); g.drawImage(A.cool, -R, -R, R * 2, R * 2);
+          if (wm > .02) { g.globalAlpha = al * wm; g.drawImage(A.warm, -R, -R, R * 2, R * 2); }
+          g.restore();
+        });
+        /* a thin thread of smoke keeps the cloud tied to its chimney */
+        if (lit >= 1 && !reduce) for (k = 0; k < 5; k++) {
+          q = ((T + k * 920 + o.i * 610) % 4600) / 4600;
+          var wy = o.top - L.chim - 1 + (o.cb - (o.top - L.chim)) * q, wx = o.cx + Math.sin(q * 5 + k * 1.7 + T / 1900) * 3.5 * q, wr = u * (.16 + .34 * q);
+          g.globalAlpha = Math.sin(q * Math.PI) * .34; g.drawImage(A.cool, wx - wr, wy - wr, wr * 2, wr * 2);
+        }
+        g.globalAlpha = 1;
+      });
+    }
+
+    var raf = 0, seen = true, tick = 0;
+    function frame(T) {
+      raf = 0; if (!cv.isConnected || !L) return;
+      var active = rooms.some(function (o) { return o.t0 != null && T - o.t0 < o.total + 3600; });
+      if (active || reduce || ++tick % 2 === 0) draw(T);
+      if (!reduce && seen) raf = requestAnimationFrame(frame);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
     api.tale.appendChild(fig);
-    var key = el('p', 'rooms-key', '<span class="key-art" aria-hidden="true"><i class="bale"></i><b>→</b><i class="bale ingot"></i><b>+</b><i class="puff-ico"></i></span><span>' + T.roomsKey + '</span>');
+    layout(); kick();
+    if (window.ResizeObserver) new ResizeObserver(function () { var w = L && L.W; if (fig.clientWidth !== w) { layout(); kick(); } }).observe(fig);
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (seen) kick(); }, { rootMargin: '120px' }).observe(fig);
+
+    /* the key is drawn with the same art as the picture */
+    var key = el('p', 'rooms-key', '<span class="key-art" aria-hidden="true"><canvas></canvas><b>→</b><canvas></canvas><b>+</b><canvas></canvas></span><span>' + T.roomsKey + '</span>');
+    var kc = key.querySelectorAll('canvas'), ks = [strawSprite(30, 19, 2, 31), goldSprite(30, 19, 2), null];
+    Array.prototype.forEach.call(kc, function (c, q) {
+      c.width = 76; c.height = 54; var k = c.getContext('2d');
+      if (ks[q]) k.drawImage(ks[q], 0, 0, 76, 54);
+      else [[22, 34, 15], [38, 22, 17], [54, 32, 15], [36, 36, 15], [46, 26, 12], [28, 26, 12]].forEach(function (d) { k.globalAlpha = 1; k.drawImage(A.cool, d[0] - d[2], d[1] - d[2], d[2] * 2, d[2] * 2); });
+    });
     api.tale.appendChild(key);
-    var whir = el('p', 'whir', '<span>Whir,</span> <span>whir,</span> <span>whir.</span>');
+    var whir = el('p', 'whir', '<svg class="wheel" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="1.8"/><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></g></svg><span>Whir,</span> <span>whir,</span> <span>whir.</span>');
     whir.setAttribute('aria-hidden', 'true');
     api.tale.appendChild(whir);
     return {
       spin: function () {
-        var room = boxes[cfg.n - 1], words = whir.querySelectorAll('span');
-        say('Whir, whir, whir. The straw turns to gold, and smoke rises out of the room.');
-        var num = room.querySelector('.num'), total = +num.textContent;
-        if (!reduce) {
-          num.textContent = '0';
-          for (var k = 0; k < total; k++) (function (k) { setTimeout(function () { num.textContent = k + 1; }, Math.round(k * 1700 / total) + 700); })(k);
-        }
-        room.classList.add('spinning');
-        requestAnimationFrame(function () { requestAnimationFrame(function () { room.classList.add('gold'); }); });
+        var o = rooms[cfg.n - 1], words = whir.querySelectorAll('span');
+        say('Whir, whir, whir. The straw burns into gold, and smoke rises out of the room.');
+        o.span = Math.min(2800, 500 + o.n * 110); o.total = LEAD + o.span + BURN;
+        o.cap.classList.add('gold');
+        whir.style.setProperty('--spin', (o.total + 900) + 'ms'); whir.classList.add('on');
         words.forEach(function (s, i) { setTimeout(function () { s.classList.add('on'); }, reduce ? 0 : i * 620); });
-        return wait(2350);
+        if (reduce) { o.gold = true; kick(); return wait(0); }
+        o.num.textContent = '0';
+        o.bales.forEach(function (b) { setTimeout(function () { o.num.textContent = +o.num.textContent + 1; }, start(o, b) + BURN / 2 + 1700); });
+        o.t0 = performance.now(); kick();
+        return wait(o.total + 1500);
       }
     };
   };
