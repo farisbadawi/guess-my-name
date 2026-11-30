@@ -42,7 +42,7 @@
       notes: [
         { k: 'tale', h: 'This is the last edition of the Grimms’ story and my changes so far are small.' },
         { k: 'tale', h: 'Dortchen Wild (who later married Wilhelm), one of the people who told the Grimms the tale, was a pharmacist’s daughter from Kassel which means that behind the “folk” story there was a young middle class woman.' },
-        { k: 'world', h: 'Although the miller is the one that brags of becoming rich from nothing, it is not him who gets locked up, and keep in mind what straw is made of as this matters later.' }
+        { k: 'tale', h: 'Although the miller is the one that brags of becoming rich from nothing, it is not him who gets locked up, and keep in mind what straw is made of as this matters later.' }
       ],
       act: { t: 'go', label: 'Go to the castle' }
     }]
@@ -112,7 +112,7 @@
       tale: ['“Who knows whether that will ever happen?” mused the miller’s daughter. As she could not think of any other way to help herself, she promised the little man what he wanted, and he again spun the straw into gold.'],
       notes: [
         { k: 'tale', h: '“Who knows whether that will ever happen?” is the Grimms’ line and I didn’t touch it because it already sounds like every excuse for paying later.' },
-        { k: 'world', h: 'While the first thing she gave up was of little importance to her, the second mattered, but the third was a person who was not born yet so could not be asked.' }
+        { k: 'tale', h: 'While the first thing she gave up was of little importance to her, the second mattered, but the third was a person who was not born yet so could not be asked.' }
       ],
       act: { t: 'go', label: 'Wait for morning' }
     }]
@@ -308,8 +308,8 @@
         'While she had managed to keep her child, she had not unspun the gold.'
       ],
       notes: [
-        { k: 'world', h: 'Right now, coal, oil and gas still provide 86% of the world’s energy.' },
-        { k: 'tale', h: 'In the Grimms’ version, the miller, king and queen all keep the things made by the little man and only he is punished, I felt that in a modern version, these characters should not get off scot-free.' }
+        { k: 'tale', h: 'In the Grimms’ version, the miller, king and queen all keep the things made by the little man and only he is punished, I felt that in a modern version, these characters should not get off scot-free.' },
+        { k: 'world', h: 'Right now, coal, oil and gas still provide 86% of the world’s energy.' }
       ],
       act: { t: 'go', label: 'And the child?' }
     }, {
