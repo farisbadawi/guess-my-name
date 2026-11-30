@@ -55,7 +55,7 @@
     });
   }
   function noteEl(n, enter) {
-    var d = el('div', 'note ' + (n.k || 'tale') + (enter ? ' enter' : ''), (n.y ? '<b class="y">' + n.y + '.</b> ' : '') + n.h);
+    var d = el('div', 'note ' + (n.k || 'tale') + (enter ? ' enter' : ''), '<span class="tag">' + (n.k === 'world' ? 'Our world' : 'The old tale') + '</span>' + (n.y ? '<b class="y">' + n.y + '.</b> ' : '') + n.h);
     return d;
   }
   function inkFig(art, cls) {
