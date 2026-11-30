@@ -130,7 +130,7 @@
       ],
       notes: [
         { k: 'tale', y: '1857', h: 'The poor girl has now become a queen but other aspects of her kingdom remain unchanged, the king is still the same and as covetous of gold as ever.' },
-        { k: 'world', y: '2021', h: 'Compared to those born in 1960, people born in 2020 are likely to experience two to seven times as many climate related extreme weather events, predominantly heat waves, assuming that governments honour current commitments.' }
+        { k: 'world', h: 'Compared to those born in 1960, people born in 2020 are likely to experience two to seven times as many climate related extreme weather events, predominantly heat waves, assuming that governments honour current commitments.' }
       ],
       act: { t: 'choose', options: [{ label: 'Offer him all the riches of the kingdom' }] }
     }, {
