@@ -40,9 +40,9 @@
         '“That is an art I like,” said the king. “Bring her to my castle tomorrow, and I will put her to the test.”'
       ],
       notes: [
-        { k: 'tale', h: 'This is the last edition of the Grimms’ story and my changes so far are minimal.' },
-        { k: 'tale', h: 'Dortchen Wild (who later married Wilhelm), one of the people who told the Grimms the tale, was a pharmacist’s daughter from Kassel which means that within the “folk” story there was a young member of the middle classes.' },
-        { k: 'world', h: 'Although the miller is the character that boasts of becoming rich from nothing, it is not he who is imprisoned, and particular note needs to be taken of what straw is made of as this is relevant later.' }
+        { k: 'tale', h: 'This is the last edition of the Grimms’ story and my changes so far are small.' },
+        { k: 'tale', h: 'Dortchen Wild (who later married Wilhelm), one of the people who told the Grimms the tale, was a pharmacist’s daughter from Kassel which means that behind the “folk” story there was a young middle class woman.' },
+        { k: 'world', h: 'Although the miller is the one that brags of becoming rich from nothing, it is not him who gets locked up, and keep in mind what straw is made of as this matters later.' }
       ],
       act: { t: 'go', label: 'Go to the castle' }
     }]
@@ -60,7 +60,7 @@
       ],
       widget: { type: 'rooms', n: 1 },
       notes: [
-        { k: 'world', h: 'The first room is to scale as around 2 billion tonnes of carbon dioxide was emitted into the atmosphere in 1900 due to the burning of ' + N + '.' }
+        { k: 'world', h: 'The first room is to scale as around 2 billion tonnes of carbon dioxide was put into the air in 1900 from the burning of ' + N + '.' }
       ],
       act: { t: 'choose', options: [{ label: 'Give him your necklace', spin: true }] }
     }, {
@@ -80,7 +80,7 @@
       widget: { type: 'rooms', n: 2 },
       notes: [
         { k: 'tale', h: '“His heart only grew greedier” was already in the first edition but the king never gets punished for it, he actually ends the story richer and married.' },
-        { k: 'world', h: 'As with the first room, the second is to scale and represents around 9 billion tonnes.' }
+        { k: 'world', h: 'As with the first room, the second is to scale and stands for around 9 billion tonnes.' }
       ],
       act: { t: 'choose', options: [{ label: 'Give him the ring from your finger', spin: true }] }
     }, {
@@ -99,7 +99,7 @@
       ],
       widget: { type: 'rooms', n: 3 },
       notes: [
-        { k: 'world', h: 'Again to scale, the third room represents approximately 39 billion tonnes and this is all in one year.' }
+        { k: 'world', h: 'Again to scale, the third room stands for about 39 billion tonnes and this is all in one year.' }
       ],
       act: { t: 'choose', options: [{ label: '“I have nothing left to give”' }] }
     }, {
@@ -112,7 +112,7 @@
       tale: ['“Who knows whether that will ever happen?” mused the miller’s daughter. As she could not think of any other way to help herself, she promised the little man what he wanted, and he again spun the straw into gold.'],
       notes: [
         { k: 'tale', h: '“Who knows whether that will ever happen?” is the Grimms’ line and I didn’t touch it because it already sounds like every excuse for paying later.' },
-        { k: 'world', h: 'While the first sacrifice was of little importance to her, the second mattered, however the third was a person who was yet to be born so could not be asked.' }
+        { k: 'world', h: 'While the first thing she gave up was of little importance to her, the second mattered, but the third was a person who was not born yet so could not be asked.' }
       ],
       act: { t: 'go', label: 'Wait for morning' }
     }]
@@ -128,8 +128,8 @@
         '<p><span class="said">“Now give me what you promised.”</span></p>'
       ],
       notes: [
-        { k: 'tale', h: 'The poor girl has now become a queen but other aspects of her kingdom remain unchanged, the king is still the same and as covetous of gold as ever.' },
-        { k: 'world', h: 'Compared to those born in 1960, people born in 2020 are likely to experience two to seven times as many climate related extreme weather events, predominantly heat waves, assuming that governments honour current commitments.' }
+        { k: 'tale', h: 'The poor girl has now become a queen but the rest of her kingdom is unchanged, the king is still the same and as greedy for gold as ever.' },
+        { k: 'world', h: 'Compared to those born in 1960, people born in 2020 are likely to live through two to seven times as many climate related extreme weather events, mostly heat waves, assuming that governments keep their current promises.' }
       ],
       act: { t: 'choose', options: [{ label: 'Offer him all the riches of the kingdom' }] }
     }, {
@@ -139,7 +139,7 @@
         '<p><span class="said">“I will give you three days. If by then you know my name, you may keep your child.”</span></p>'
       ],
       notes: [
-        { k: 'tale', h: 'This is still all the Grimms and it is fascinating that it is the bad guy who recognizes that life is more valuable than gold, he is also the sole character to honour all his promises.' }
+        { k: 'tale', h: 'This is still all the Grimms and it is interesting that it is the bad guy who sees that life is worth more than gold, he is also the only character to keep all his promises.' }
       ],
       act: { t: 'go', label: 'Begin the first day' }
     }]
@@ -158,8 +158,8 @@
   };
   function day(extra) { var o = {}; for (var k in LOCK) o[k] = LOCK[k]; for (k in extra) o[k] = extra[k]; return o; }
 
-  var MAGI = { k: 'tale', h: 'Caspar, Melchior and Balthazar are the initial three names tried by the Grimms’ queen, these are traditionally given to the three wise men so the queen’s initial attempts are all kings.' };
-  var CURIOUS = { k: 'tale', h: 'This is among the Grimms’ second day options as translated into English by Margaret Hunt in 1884, and within the German language they are Rippenbiest, Hammelswade and Schnürbein, comical compound words which resemble how official terminology sounds to those outside it.' };
+  var MAGI = { k: 'tale', h: 'Caspar, Melchior and Balthazar are the first three names tried by the Grimms’ queen, these are the names usually given to the three wise men so the queen’s first tries are all kings.' };
+  var CURIOUS = { k: 'tale', h: 'This is one of the Grimms’ second day names as translated into English by Margaret Hunt in 1884, and in German they are Rippenbiest, Hammelswade and Schnürbein, silly made up words which sound a bit like how official language sounds to people outside it.' };
 
   scenes.push({
     id: 'day-1', theme: 'day', title: 'The First Day', next: 'day-2',
@@ -172,10 +172,10 @@
       widget: day({
         type: 'names', id: 'd1', next: 'Let the sun go down', to: 'day-2',
         list: [
-          { name: 'Carbon Footprint', note: { k: 'world', h: 'Oil giant, BP, worked with advertising firm, Ogilvy &amp; Mather, to create a “carbon footprint calculator” which allowed people to assess their individual contribution to the problem, and although BP did not originate the phrase, it was their advertising that helped to popularize it.' } },
+          { name: 'Carbon Footprint', note: { k: 'world', h: 'Oil giant, BP, worked with advertising firm, Ogilvy &amp; Mather, to create a “carbon footprint calculator” which let people work out their own share of the problem, and although BP did not come up with the phrase, it was their ads that helped make it popular.' } },
           { name: 'Human Nature', note: { k: 'world', h: '“Human nature” is a good name to give as it is not possible to send a bill to it.' } },
-          { name: 'Not Yet Proven', note: { k: 'world', h: 'Within a leaked plan by the American Petroleum Institute, there is a list of when “victory will be achieved” and the very first item is: <q>Average citizens “understand” (recognize) uncertainties in climate science.</q>' } },
-          { name: 'All of Us', note: { k: 'world', h: 'In fact, between 2016 and 2022, four fifths of global carbon dioxide emissions (both from ' + N + ' and cement) can be attributed to just 57 producers, which may be either corporations or states.' } }
+          { name: 'Not Yet Proven', note: { k: 'world', h: 'In a leaked plan by the American Petroleum Institute, there is a list of when “victory will be achieved” and the very first item is: <q>Average citizens “understand” (recognize) uncertainties in climate science.</q>' } },
+          { name: 'All of Us', note: { k: 'world', h: 'In fact, between 2016 and 2022, four fifths of the world’s carbon dioxide (both from ' + N + ' and cement) can be traced to just 57 producers, which are either companies or states.' } }
         ],
         old: [
           { name: 'Caspar', reply: '“No.”', note: MAGI },
@@ -199,10 +199,10 @@
       widget: day({
         type: 'names', id: 'd2', next: 'Let the sun go down', to: 'day-3',
         list: [
-          { name: 'Anthropogenic Emissions', note: { k: 'world', h: 'Almost every nation on Earth has adopted the Paris Agreement and remarkably it makes no mention of ' + N + ', coal or oil, indeed the word “gas” is only included in the expression “greenhouse gas”.' } },
-          { name: 'Net Zero by Mid-Century', note: { k: 'world', h: 'While it does specify when the room should stop being filled, it makes no mention of who is doing the filling.' } },
-          { name: 'Natural Gas', reply: '“That is what one of my brothers likes to be called. It is not my name.”', note: { k: 'world', h: 'Although mainly composed of methane, the description of gas as “natural” makes it sound cleaner than it is, and for many years the gas industry has promoted it as a “bridge fuel”.' } },
-          { name: 'Unabated Coal Power', reply: '“That is my eldest brother, and only when he is unabated. It is not my name.”', note: { k: 'world', h: 'For the first time ever, the 26th summit in Glasgow resulted in a decision calling for less coal burning, although the actual wording asks for a <q>phasedown of unabated coal power</q>.' } }
+          { name: 'Anthropogenic Emissions', note: { k: 'world', h: 'Almost every country on Earth has adopted the Paris Agreement and somehow it never mentions ' + N + ', coal or oil, even the word “gas” only shows up in the phrase “greenhouse gas”.' } },
+          { name: 'Net Zero by Mid-Century', note: { k: 'world', h: 'While it does say when the room should stop being filled, it does not say who is doing the filling.' } },
+          { name: 'Natural Gas', reply: '“That is what one of my brothers likes to be called. It is not my name.”', note: { k: 'world', h: 'Although it is mostly methane, calling gas “natural” makes it sound cleaner than it is, and for many years the gas industry has sold it as a “bridge fuel”.' } },
+          { name: 'Unabated Coal Power', reply: '“That is my eldest brother, and only when he is unabated. It is not my name.”', note: { k: 'world', h: 'For the first time ever, the 26th summit in Glasgow ended with a decision calling for less coal burning, although the actual wording asks for a <q>phasedown of unabated coal power</q>.' } }
         ],
         old: [
           { name: 'Shortribs', reply: '“No.”', note: CURIOUS },
@@ -223,7 +223,7 @@
         '<blockquote class="song"><span>“Today I drill, tomorrow burn,</span><span>the next I’ll have the young queen’s child.</span><span>Ha! glad am I that none will learn</span><span>that <mark class="hl">Fossil Fuel</mark> is what I’m styled.”</span></blockquote>'
       ],
       notes: [
-        { k: 'tale', h: 'Margaret Hunt translated the Grimms’ poem as follows: <q>To-day I bake, to-morrow brew, the next I’ll have the young Queen’s child. Ha! glad am I that no one knew that Rumpelstiltskin I am styled.</q> I altered his two tasks, and also one rhyme and the name.' },
+        { k: 'tale', h: 'Margaret Hunt translated the Grimms’ poem as follows: <q>To-day I bake, to-morrow brew, the next I’ll have the young Queen’s child. Ha! glad am I that no one knew that Rumpelstiltskin I am styled.</q> I changed his two tasks, and also one rhyme and the name.' },
       ],
       act: { t: 'go', label: 'Ask if the song is real' }
     }, {
@@ -232,7 +232,7 @@
         '<div class="memo"><div class="memo-head"><span>Exxon Research and Engineering Company</span><span>1978</span></div><blockquote>“… there is general scientific agreement that the most likely manner in which mankind is influencing the global climate is through carbon dioxide release from the burning of fossil fuels.”</blockquote><p>James F. Black, senior scientist at Exxon. This is a written version of a presentation he made internally at Exxon in May 1978. It was an update of a similar presentation he had made to Exxon’s management committee during the preceding summer. Journalists released it in 2015.</p></div>'
       ],
       notes: [
-        { k: 'world', h: 'The fire had been burning since 1977 but the messenger only conveyed the information to the queen in 2015, therefore there were 38 years during which the queen was guessing the little man’s name.' }
+        { k: 'world', h: 'The fire had been burning since 1977 but the messenger only brought the news to the queen in 2015, so there were 38 years in which the queen was guessing the little man’s name.' }
       ],
       act: { t: 'go', label: 'Send for the little man' }
     }, {
@@ -254,7 +254,7 @@
         ]
       },
       notes: [
-        { k: 'tale', h: 'The Grimms’ queen teases the little man by posing the question, “Is your name Conrad?” and when he replies “No” she then asks, “Is your name Harry?” and again he responds with a “No”, and you too can keep him waiting as he responds to more names than you might imagine.' }
+        { k: 'tale', h: 'The Grimms’ queen teases the little man by asking, “Is your name Conrad?” and when he says “No” she then asks, “Is your name Harry?” and again he says “No”, and you too can keep him waiting as he answers to more names than you might think.' }
       ]
     }]
   });
@@ -268,7 +268,7 @@
         'However, it was not the devil who had told the queen. She had heard it from a messenger, who had simply repeated the little man’s own song.'
       ],
       notes: [
-        { k: 'world', h: 'Shortly prior to a climate summit, emails of climate scientists were illicitly obtained and presented as evidence of a hoax, and despite official inquiries concluding that no fraud had taken place, the little man here does exactly the same thing by blaming the devil for the message.' }
+        { k: 'world', h: 'Shortly before a climate summit, emails of climate scientists were hacked and used as proof that the science was made up, and even though official investigations found that no fraud had taken place, the little man here does exactly the same thing by blaming the devil for the message.' }
       ],
       act: { t: 'go', label: 'See how it ends' }
     }, {
@@ -281,7 +281,7 @@
         { y: '2026', t: 'He does none of these things.', now: true }
       ] },
       notes: [
-        { k: 'tale', h: 'Altering a story deliberately in order to give it fresh significance is known as fracturing it, and as the Grimms themselves changed their conclusion on two occasions, I felt it appropriate to produce a fourth version.' }
+        { k: 'tale', h: 'As the Grimms themselves changed their ending twice, I felt it was fair to write a fourth version.' }
       ],
       act: { t: 'go', label: 'What does he do?' }
     }, {
@@ -297,9 +297,9 @@
         { name: 'Transition Fuel', was: 'gas, most years' }
       ] },
       notes: [
-        { k: 'world', h: 'The 28th summit, in Dubai, was chaired by the head of a national oil company and here, for the first time in history, a summit decision called on the world to transition away from ' + N + '.' },
-        { k: 'world', h: 'However, no further summit has repeated this, although over 80 countries requested in 2025 that a plan be produced, the final document omitted the relevant words. Then, in November 2026, the 31st summit concluded with no agreement having been reached after the draft text had removed references to ' + N + ' entirely.' },
-        { k: 'world', h: 'Sometimes though, the new name is authentic, for instance DONG (Danish Oil and Natural Gas) rebranded itself as Ørsted, divested itself of its oil and gas fields and now predominantly produces energy via wind power.' }
+        { k: 'world', h: 'The 28th summit, in Dubai, was run by the head of a national oil company and here, for the first time in history, a summit decision called on the world to transition away from ' + N + '.' },
+        { k: 'world', h: 'However, no summit since has repeated this, although over 80 countries asked in 2025 for a plan to be made, the final document left the words out. Then, in November 2026, the 31st summit ended with no agreement at all after the draft text had removed ' + N + ' entirely.' },
+        { k: 'world', h: 'Sometimes though, the new name is real, for instance DONG (Danish Oil and Natural Gas) renamed itself Ørsted, sold off its oil and gas fields and now mostly makes its energy from wind.' }
       ],
       act: { t: 'go', label: 'And the queen?' }
     }, {
@@ -308,8 +308,8 @@
         'While she had managed to keep her child, she had not unspun the gold.'
       ],
       notes: [
-        { k: 'world', h: 'Currently, coal, oil and gas continue to provide 86% of global energy.' },
-        { k: 'tale', h: 'Within the Grimms’ version, the miller, king and queen all retain the items produced by the little man and only he is penalized, I felt that within a contemporary version, these characters should not be allowed off scot-free in this respect.' }
+        { k: 'world', h: 'Right now, coal, oil and gas still provide 86% of the world’s energy.' },
+        { k: 'tale', h: 'In the Grimms’ version, the miller, king and queen all keep the things made by the little man and only he is punished, I felt that in a modern version, these characters should not get off scot-free.' }
       ],
       act: { t: 'go', label: 'And the child?' }
     }, {
@@ -318,8 +318,8 @@
         'Unlike her mother, she did not offer the little man treasure, nor did she cry. Instead, she went to seek out a judge and took along the little man, the king and the miller who had made the boast.'
       ],
       notes: [
-        { k: 'world', h: 'In the USA, 16 youths successfully sued the state of Montana on the basis that it had failed to assess the impact on their future of its backing for ' + N + ', and this ruling was upheld by Montana’s Supreme Court in 2024.' },
-        { k: 'world', h: 'A campaign, initiated by 27 law students in Vanuatu, progressed as far as the International Court of Justice, and its advisory opinion states that a nation may be violating international law if it fails to safeguard the climate, for example by licensing or subsidizing ' + N + '.' }
+        { k: 'world', h: 'In the USA, 16 young people sued the state of Montana and won on the basis that it had failed to look at the effect on their future of its support for ' + N + ', and this ruling was upheld by Montana’s Supreme Court in 2024.' },
+        { k: 'world', h: 'A campaign, started by 27 law students in Vanuatu, went as far as the International Court of Justice, and its advisory opinion says that a country may be breaking international law if it fails to protect the climate, for example by licensing or subsidizing ' + N + '.' }
       ],
       act: { t: 'go', label: 'How does that end?' }
     }, {
@@ -332,7 +332,7 @@
   });
 
   /* ------------------------------------------------------------------ judging a typed name */
-  var VARIANTS = { k: 'tale', h: 'Throughout history he has had numerous names including Tom Tit Tot, Whuppity Stoorie, Purzinigele and Kinkach Martinko, and folklorists categorize all of these under the code number ATU 500, “The Name of the Supernatural Helper”.' };
+  var VARIANTS = { k: 'tale', h: 'Over time he has had many names including Tom Tit Tot, Whuppity Stoorie, Purzinigele and Kinkach Martinko, and folklorists group all of these under the number ATU 500, “The Name of the Supernatural Helper”.' };
   function judge(raw) {
     var s = raw.toLowerCase().replace(/[^a-z0-9äöüß\s-]/g, ' ').replace(/\s+/g, ' ').trim();
     var has = function (re) { return re.test(s); };
