@@ -226,7 +226,7 @@
       ],
       notes: [
         { k: 'tale', y: '1884', h: 'Margaret Hunt translated the Grimms’ poem as follows: <q>To-day I bake, to-morrow brew, the next I’ll have the young Queen’s child. Ha! glad am I that no one knew that Rumpelstiltskin I am styled.</q> I altered his two tasks, and also one rhyme and the name.' },
-        { k: 'tale', y: '1812', h: 'Depending on the version, the person who discovers the name is either a maid (from the Grimms’ 1810 manuscript), the king on a hunting expedition (1812) or from 1819 a messenger sent by the queen, and none of these versions tell us the name of this person.' }
+        { k: 'tale', h: 'Depending on the version, the person who discovers the name is either a maid (from the Grimms’ 1810 manuscript), the king on a hunting expedition (1812) or from 1819 a messenger sent by the queen, and none of these versions tell us the name of this person.' }
       ],
       act: { t: 'go', label: 'Ask if the song is real' }
     }, {
@@ -235,7 +235,7 @@
         '<div class="memo"><div class="memo-head"><span>Exxon Research and Engineering Company</span><span>1978</span></div><blockquote>“… there is general scientific agreement that the most likely manner in which mankind is influencing the global climate is through carbon dioxide release from the burning of fossil fuels.”</blockquote><p>James F. Black, senior scientist at Exxon. This is a written version of a presentation he made internally at Exxon in May 1978. It was an update of a similar presentation he had made to Exxon’s management committee during the preceding summer. Journalists released it in 2015.</p></div>'
       ],
       notes: [
-        { k: 'world', y: '2015', h: 'The fire had been burning since 1977 but the messenger only conveyed the information to the queen in 2015, therefore there were 38 years during which the queen was guessing the little man’s name.' }
+        { k: 'world', h: 'The fire had been burning since 1977 but the messenger only conveyed the information to the queen in 2015, therefore there were 38 years during which the queen was guessing the little man’s name.' }
       ],
       act: { t: 'go', label: 'Send for the little man' }
     }, {
